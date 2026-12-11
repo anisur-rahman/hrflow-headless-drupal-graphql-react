@@ -40,9 +40,8 @@ jobs:
           file: infrastructure/docker/drupal/Dockerfile
           build-contexts: config=infrastructure/docker/drupal
           push: true
-          tags: |
-            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
-            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ inputs.environment }}
+          # ECR tags are immutable; every deployment is a git SHA.
+          tags: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
       - name: Render task definition with the new image
         id: task
         run: |

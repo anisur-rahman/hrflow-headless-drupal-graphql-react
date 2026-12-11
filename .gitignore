@@ -45,3 +45,4 @@ infrastructure/terraform/**/*.tfvars
 !infrastructure/terraform/**/*.tfvars.example
 infrastructure/terraform/**/.terraform.lock.hcl
 backend/recipes/
+*.backend.hcl

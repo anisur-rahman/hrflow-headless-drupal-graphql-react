@@ -1,0 +1,15 @@
+# Copy to production.tfvars (git-ignored) and adjust.
+environment   = "production"
+aws_region    = "us-east-1"
+domain_name   = "example.com"
+app_subdomain = "hr"
+alert_email   = "ops@example.com"
+image_tag     = "<git-sha-of-first-pushed-image>"
+
+drupal_min_tasks         = 2
+drupal_max_tasks         = 6
+db_instance_class        = "db.t4g.medium"
+db_multi_az              = true
+db_backup_retention_days = 30
+redis_node_type          = "cache.t4g.small"
+single_nat_gateway       = false

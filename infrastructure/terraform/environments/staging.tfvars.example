@@ -1,0 +1,15 @@
+# Copy to staging.tfvars (git-ignored) and adjust.
+environment   = "staging"
+aws_region    = "us-east-1"
+domain_name   = "example.com"
+app_subdomain = "hr-staging"
+alert_email   = "ops@example.com"
+image_tag     = "<git-sha-of-first-pushed-image>"
+
+drupal_min_tasks         = 1
+drupal_max_tasks         = 2
+db_instance_class        = "db.t4g.micro"
+db_multi_az              = false
+db_backup_retention_days = 7
+redis_node_type          = "cache.t4g.micro"
+single_nat_gateway       = true
