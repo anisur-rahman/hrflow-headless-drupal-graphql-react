@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - hrflow_approval
+    - hrflow_benefits
+    - hrflow_core
+    - hrflow_document
+    - hrflow_employee
+    - hrflow_graphql
+    - hrflow_leave
+    - hrflow_onboarding
+    - hrflow_recruitment
+    - hrflow_reporting
+id: system_admin
+label: 'System Administrator'
+weight: 7
+is_admin: false
+permissions:
+  - 'access hrflow api'
+  - 'upload files'
+  - 'view all employees'
+  - 'view reports'
+  - 'administer hrflow'
+  - 'view audit log'

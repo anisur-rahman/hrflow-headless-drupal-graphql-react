@@ -1,0 +1,8 @@
+name: 'HRFlow GraphQL API'
+type: module
+description: 'Schema-first GraphQL API (webonyx/graphql-php) with authorization, depth/complexity limits, rate limiting and batched entity loading.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_reporting:hrflow_reporting
+  - hrflow_document:hrflow_document

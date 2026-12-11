@@ -1,0 +1,507 @@
+"""
+HRFlow Headless Enterprise GraphQL API.
+
+Conventions:
+- Dates are ISO strings: YYYY-MM-DD (Date) and ISO 8601 (DateTime).
+- Lists are offset paginated and return { items total offset limit }.
+- Errors carry extensions.code: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND,
+  VALIDATION (with extensions.fieldErrors), CONFLICT, BAD_REQUEST.
+- Fields the viewer may not see (e.g. salary of another employee) resolve
+  to null rather than failing the whole query.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+enum SortDirection { ASC DESC }
+enum EmployeeStatus { ACTIVE ON_LEAVE INACTIVE }
+enum EmploymentType { FULL_TIME PART_TIME CONTRACTOR INTERN }
+enum EmployeeSortField { NAME EMPLOYEE_NUMBER HIRE_DATE DEPARTMENT }
+enum LeaveType { ANNUAL SICK PERSONAL UNPAID }
+enum LeaveStatus { PENDING APPROVED REJECTED CANCELLED }
+enum LeaveScope { MINE TEAM ALL }
+enum ApprovalStatus { PENDING APPROVED REJECTED CANCELLED }
+enum ApprovalType { LEAVE ONBOARDING HIRE }
+enum ApprovalBox { INBOX MY_REQUESTS ALL }
+enum JobStatus { DRAFT OPEN CLOSED }
+enum ApplicationStage { APPLIED SCREENING INTERVIEW OFFER HIRED REJECTED }
+enum OnboardingStatus { DRAFT SUBMITTED APPROVED REJECTED }
+enum BenefitType { MEDICAL DENTAL VISION RETIREMENT LIFE }
+enum CoverageLevel { EMPLOYEE_ONLY EMPLOYEE_SPOUSE EMPLOYEE_CHILDREN FAMILY }
+enum EnrollmentStatus { ACTIVE WAIVED TERMINATED }
+enum DocumentCategory { POLICY CONTRACT PAYSLIP TAX CERTIFICATION IDENTIFICATION OTHER }
+enum DocumentAccess { ALL_EMPLOYEES MANAGERS EMPLOYEE_AND_HR HR_ONLY }
+enum EmploymentChangeType { HIRE PROMOTION TRANSFER MANAGER_CHANGE COMPENSATION STATUS_CHANGE TERMINATION }
+
+type Query {
+  "The signed-in user, or null when anonymous."
+  viewer: Viewer
+  "Global search across employees, jobs and documents the viewer can access."
+  search(term: String!, limit: Int = 10): [SearchResult!]!
+
+  employees(filter: EmployeeFilter, sort: EmployeeSortField = NAME, direction: SortDirection = ASC, offset: Int = 0, limit: Int = 25): EmployeeConnection!
+  employee(id: ID!): Employee
+  departments: [Department!]!
+  positions(departmentId: ID): [Position!]!
+  locations: [Location!]!
+  organizationChart: [OrgChartNode!]!
+
+  leaveRequests(filter: LeaveFilter, offset: Int = 0, limit: Int = 25): LeaveRequestConnection!
+  leaveBalance(employeeId: ID, year: Int): [LeaveBalance!]!
+  teamCalendar(from: String!, to: String!): [LeaveRequest!]!
+  holidays(year: Int): [Holiday!]!
+
+  approvalInbox(box: ApprovalBox = INBOX, status: ApprovalStatus, offset: Int = 0, limit: Int = 25): ApprovalConnection!
+  approval(id: ID!): ApprovalRequest
+
+  jobPostings(status: JobStatus, search: String, offset: Int = 0, limit: Int = 25): JobPostingConnection!
+  jobPosting(id: ID!): JobPosting
+  jobApplications(jobId: ID, stage: ApplicationStage, search: String, offset: Int = 0, limit: Int = 100): JobApplicationConnection!
+
+  onboardingApplications(status: OnboardingStatus, offset: Int = 0, limit: Int = 25): OnboardingConnection!
+  onboardingProgress(id: ID): OnboardingApplication
+
+  benefitsPlans(type: BenefitType): [BenefitPlan!]!
+  benefitEnrollments(employeeId: ID, includeHistory: Boolean = false): [BenefitEnrollment!]!
+  enrollmentWindow(employeeId: ID): EnrollmentWindow!
+
+  documents(filter: DocumentFilter, offset: Int = 0, limit: Int = 25): DocumentConnection!
+  document(id: ID!): HrDocument
+
+  notifications(unreadOnly: Boolean = false, offset: Int = 0, limit: Int = 20): NotificationConnection!
+
+  dashboardStatistics: DashboardStatistics!
+  workforceReports: WorkforceReport!
+
+  auditLogs(action: String, offset: Int = 0, limit: Int = 50): AuditLogConnection!
+  systemUsers(search: String, offset: Int = 0, limit: Int = 25): SystemUserConnection!
+  roles: [Role!]!
+  systemSettings: SystemSettings!
+}
+
+type Mutation {
+  createEmployee(input: EmployeeInput!): Employee!
+  updateEmployee(id: ID!, input: EmployeeInput!): Employee!
+  deactivateEmployee(id: ID!, terminationDate: String!, reason: String!): Employee!
+  saveDepartment(id: ID, input: DepartmentInput!): Department!
+  savePosition(id: ID, input: PositionInput!): Position!
+
+  createLeaveRequest(input: LeaveRequestInput!): LeaveRequestPayload!
+  cancelLeaveRequest(id: ID!): LeaveRequest!
+  approveLeaveRequest(id: ID!, comment: String): LeaveRequest!
+  rejectLeaveRequest(id: ID!, comment: String!): LeaveRequest!
+
+  approveRequest(id: ID!, comment: String): ApprovalRequest!
+  rejectRequest(id: ID!, comment: String!): ApprovalRequest!
+  delegateApproval(id: ID!, employeeId: ID!): ApprovalRequest!
+
+  createJobPosting(input: JobPostingInput!): JobPosting!
+  updateJobPosting(id: ID!, input: JobPostingInput!): JobPosting!
+  submitApplication(input: ApplicationInput!): JobApplication!
+  moveApplicationStage(id: ID!, stage: ApplicationStage!, note: String): JobApplication!
+  scheduleInterview(id: ID!, interviewAt: String!, interviewerId: ID): JobApplication!
+
+  startOnboarding(employeeId: ID): OnboardingApplication!
+  saveOnboardingDraft(id: ID!, step: Int!, data: String!, validate: Boolean = false): OnboardingApplication!
+  submitOnboarding(id: ID!): OnboardingApplication!
+
+  enrollBenefits(input: EnrollmentInput!): BenefitEnrollment!
+
+  createDocument(input: DocumentInput!): HrDocument!
+  updateDocument(id: ID!, input: DocumentUpdateInput!): HrDocument!
+
+  markNotificationRead(id: ID!): Notification!
+  markAllNotificationsRead: Int!
+  updateNotificationPreferences(emailNotifications: Boolean!): Viewer!
+
+  assignRoles(userId: ID!, roles: [String!]!): SystemUser!
+  updateSystemSettings(input: SystemSettingsInput!): SystemSettings!
+}
+
+type Viewer {
+  id: ID!
+  name: String!
+  email: String
+  roles: [String!]!
+  "HRFlow permissions of the viewer; the UI uses them to hide actions. The API enforces them independently."
+  permissions: [String!]!
+  employee: Employee
+  emailNotifications: Boolean!
+  unreadNotifications: Int!
+}
+
+type SearchResult { type: String! id: ID! title: String! subtitle: String url: String! }
+
+type Department {
+  id: ID!
+  name: String!
+  code: String!
+  description: String
+  parent: Department
+  head: Employee
+  headcount: Int!
+}
+
+type Position {
+  id: ID!
+  title: String!
+  code: String!
+  grade: String
+  department: Department
+  "Visible to HR (view sensitive employee data) only."
+  salaryMin: Float
+  salaryMax: Float
+}
+
+type Location {
+  id: ID!
+  name: String!
+  address: String
+  city: String
+  state: String
+  country: String
+  timezone: String
+  latitude: Float
+  longitude: Float
+  headcount: Int!
+}
+
+type Employee {
+  id: ID!
+  employeeNumber: String!
+  firstName: String!
+  lastName: String!
+  fullName: String!
+  email: String!
+  "Sensitive: own record or HR only."
+  phone: String
+  "Sensitive: own record or HR only."
+  dateOfBirth: String
+  "Sensitive: own record or HR only."
+  gender: String
+  "Sensitive: own record or HR only."
+  salary: Float
+  hireDate: String!
+  terminationDate: String
+  employmentType: EmploymentType!
+  status: EmployeeStatus!
+  department: Department
+  position: Position
+  location: Location
+  manager: Employee
+  directReports: [Employee!]!
+  history: [EmploymentHistory!]!
+  hasAccount: Boolean!
+  canEdit: Boolean!
+  canViewSensitive: Boolean!
+}
+
+type EmploymentHistory {
+  id: ID!
+  changeType: EmploymentChangeType!
+  effectiveDate: String!
+  description: String
+  fromPosition: Position
+  toPosition: Position
+  fromDepartment: Department
+  toDepartment: Department
+}
+
+type EmployeeConnection { items: [Employee!]! total: Int! offset: Int! limit: Int! }
+
+input EmployeeFilter {
+  search: String
+  departmentId: ID
+  locationId: ID
+  managerId: ID
+  status: EmployeeStatus
+  employmentType: EmploymentType
+}
+
+input EmployeeInput {
+  firstName: String
+  lastName: String
+  email: String
+  phone: String
+  dateOfBirth: String
+  gender: String
+  hireDate: String
+  employmentType: EmploymentType
+  status: EmployeeStatus
+  departmentId: ID
+  positionId: ID
+  locationId: ID
+  managerId: ID
+  salary: Float
+}
+
+input DepartmentInput { name: String! code: String! description: String parentId: ID headId: ID }
+input PositionInput { title: String! code: String! grade: String departmentId: ID salaryMin: Float salaryMax: Float }
+
+type OrgChartNode {
+  id: ID!
+  name: String!
+  title: String
+  department: String
+  managerId: ID
+  directReportCount: Int!
+}
+
+type LeaveRequest {
+  id: ID!
+  employee: Employee!
+  leaveType: LeaveType!
+  status: LeaveStatus!
+  startDate: String!
+  endDate: String!
+  days: Float!
+  reason: String
+  decisionComment: String
+  decidedBy: Employee
+  decidedAt: String
+  createdAt: String!
+  approval: ApprovalRequest
+  canCancel: Boolean!
+  canDecide: Boolean!
+}
+
+type LeaveRequestPayload { id: ID! status: LeaveStatus! message: String! leaveRequest: LeaveRequest! }
+type LeaveRequestConnection { items: [LeaveRequest!]! total: Int! offset: Int! limit: Int! }
+input LeaveRequestInput { leaveType: LeaveType! startDate: String! endDate: String! reason: String employeeId: ID }
+input LeaveFilter { scope: LeaveScope = MINE status: LeaveStatus employeeId: ID from: String to: String }
+
+type LeaveBalance {
+  id: ID!
+  leaveType: LeaveType!
+  year: Int!
+  entitled: Float!
+  used: Float!
+  pending: Float!
+  available: Float!
+}
+
+type Holiday { date: String! name: String! }
+
+type ApprovalStep { action: String! level: Int! actor: String! comment: String at: String! }
+
+type ApprovalRequest {
+  id: ID!
+  type: ApprovalType!
+  title: String!
+  summary: String
+  status: ApprovalStatus!
+  currentLevel: Int!
+  totalLevels: Int!
+  levels: [String!]!
+  approverRole: String
+  approver: Employee
+  requester: Employee
+  targetId: ID!
+  history: [ApprovalStep!]!
+  createdAt: String!
+  decidedAt: String
+  canDecide: Boolean!
+}
+
+type ApprovalConnection { items: [ApprovalRequest!]! total: Int! offset: Int! limit: Int! }
+
+type JobPosting {
+  id: ID!
+  reference: String
+  title: String!
+  description: String
+  department: Department
+  position: Position
+  location: Location
+  hiringManager: Employee
+  employmentType: EmploymentType!
+  status: JobStatus!
+  openings: Int!
+  closingDate: String
+  salaryMin: Float
+  salaryMax: Float
+  applicationCount: Int!
+  createdAt: String!
+}
+
+type JobPostingConnection { items: [JobPosting!]! total: Int! offset: Int! limit: Int! }
+
+input JobPostingInput {
+  title: String
+  description: String
+  departmentId: ID
+  positionId: ID
+  locationId: ID
+  hiringManagerId: ID
+  employmentType: EmploymentType
+  status: JobStatus
+  openings: Int
+  closingDate: String
+  salaryMin: Float
+  salaryMax: Float
+}
+
+type StageChange { stage: ApplicationStage! note: String by: String at: String! }
+
+type JobApplication {
+  id: ID!
+  job: JobPosting!
+  candidateName: String!
+  email: String!
+  phone: String
+  source: String
+  stage: ApplicationStage!
+  rating: Int
+  interviewAt: String
+  interviewer: Employee
+  notes: String
+  resumeUrl: String
+  hirePending: Boolean!
+  history: [StageChange!]!
+  appliedAt: String!
+}
+
+type JobApplicationConnection { items: [JobApplication!]! total: Int! offset: Int! limit: Int! }
+input ApplicationInput { jobId: ID! candidateName: String! email: String! phone: String source: String notes: String resumeFileId: ID }
+
+type OnboardingApplication {
+  id: ID!
+  trackingNumber: String!
+  status: OnboardingStatus!
+  currentStep: Int!
+  completedSteps: [Int!]!
+  progress: Int!
+  "JSON object keyed by step number."
+  data: String!
+  employee: Employee!
+  submittedAt: String
+  updatedAt: String!
+  approval: ApprovalRequest
+}
+
+type OnboardingConnection { items: [OnboardingApplication!]! total: Int! offset: Int! limit: Int! }
+
+type BenefitPlan {
+  id: ID!
+  name: String!
+  type: BenefitType!
+  provider: String
+  description: String
+  employeeMonthlyCost: Float!
+  employerMonthlyCost: Float!
+  eligibleEmploymentTypes: [EmploymentType!]!
+  minTenureDays: Int!
+  "Null when eligible; otherwise the reason (for the viewer)."
+  ineligibilityReason: String
+}
+
+type Dependent { name: String! relationship: String! dateOfBirth: String }
+
+type BenefitEnrollment {
+  id: ID!
+  employee: Employee!
+  plan: BenefitPlan!
+  coverageLevel: CoverageLevel!
+  dependents: [Dependent!]!
+  status: EnrollmentStatus!
+  effectiveDate: String!
+  endDate: String
+  monthlyCost: Float!
+}
+
+type EnrollmentWindow { open: Boolean! reason: String! start: String end: String }
+
+input DependentInput { name: String! relationship: String! dateOfBirth: String }
+input EnrollmentInput { planId: ID! coverageLevel: CoverageLevel! dependents: [DependentInput!] = [] employeeId: ID }
+
+type DocumentVersion { revisionId: ID! version: Int! fileName: String! createdAt: String! author: String log: String downloadUrl: String! }
+
+type HrDocument {
+  id: ID!
+  title: String!
+  description: String
+  category: DocumentCategory!
+  accessLevel: DocumentAccess!
+  employee: Employee
+  version: Int!
+  fileName: String!
+  fileSize: Int!
+  mimeType: String!
+  downloadUrl: String!
+  updatedAt: String!
+  versions: [DocumentVersion!]!
+}
+
+type DocumentConnection { items: [HrDocument!]! total: Int! offset: Int! limit: Int! }
+input DocumentFilter { search: String category: DocumentCategory employeeId: ID }
+input DocumentInput { title: String! description: String category: DocumentCategory! accessLevel: DocumentAccess! employeeId: ID fileId: ID! }
+input DocumentUpdateInput { title: String description: String accessLevel: DocumentAccess fileId: ID log: String }
+
+type Notification { id: ID! message: String! link: String type: String! read: Boolean! createdAt: String! }
+type NotificationConnection { items: [Notification!]! total: Int! unread: Int! }
+
+type LabelValue { label: String! value: Float! }
+
+type DashboardStatistics {
+  totalEmployees: Int!
+  activeEmployees: Int!
+  newHires: Int!
+  onLeaveToday: Int!
+  pendingApprovals: Int!
+  openJobs: Int!
+  activeCandidates: Int!
+  onboardingInProgress: Int!
+  departmentHeadcount: [LabelValue!]!
+  hiresByMonth: [LabelValue!]!
+  recentActivity: [AuditLog!]!
+  scope: String!
+}
+
+type WorkforceReport {
+  scope: String!
+  headcount: Int!
+  turnoverRate: Float!
+  headcountByDepartment: [LabelValue!]!
+  headcountByLocation: [LabelValue!]!
+  employmentTypes: [LabelValue!]!
+  genderDistribution: [LabelValue!]!
+  ageBands: [LabelValue!]!
+  hiresByMonth: [LabelValue!]!
+  terminationsByMonth: [LabelValue!]!
+  leaveUtilization: [LabelValue!]!
+  recruitmentFunnel: [LabelValue!]!
+  onboardingStatus: [LabelValue!]!
+}
+
+type AuditLog { id: ID! action: String! actor: String targetType: String targetId: String message: String ip: String createdAt: String! }
+type AuditLogConnection { items: [AuditLog!]! total: Int! offset: Int! limit: Int! }
+
+type Role { id: String! label: String! }
+type SystemUser { id: ID! name: String! email: String roles: [String!]! active: Boolean! lastAccess: String employee: Employee }
+type SystemUserConnection { items: [SystemUser!]! total: Int! offset: Int! limit: Int! }
+
+type SystemSettings {
+  annualLeaveDays: Int!
+  sickLeaveDays: Int!
+  personalLeaveDays: Int!
+  carryOverMaxDays: Int!
+  escalationDays: Int!
+  openEnrollmentStart: String
+  openEnrollmentEnd: String
+  newHireEnrollmentDays: Int!
+  holidays: [Holiday!]!
+}
+
+input HolidayInput { date: String! name: String! }
+input SystemSettingsInput {
+  annualLeaveDays: Int
+  sickLeaveDays: Int
+  personalLeaveDays: Int
+  carryOverMaxDays: Int
+  escalationDays: Int
+  openEnrollmentStart: String
+  openEnrollmentEnd: String
+  newHireEnrollmentDays: Int
+  holidays: [HolidayInput!]
+}

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - hrflow_approval
+    - hrflow_benefits
+    - hrflow_core
+    - hrflow_document
+    - hrflow_employee
+    - hrflow_graphql
+    - hrflow_leave
+    - hrflow_onboarding
+    - hrflow_recruitment
+    - hrflow_reporting
+id: manager
+label: 'Manager'
+weight: 3
+is_admin: false
+permissions:
+  - 'access hrflow api'
+  - 'upload files'
+  - 'view job postings'
+  - 'view team reports'

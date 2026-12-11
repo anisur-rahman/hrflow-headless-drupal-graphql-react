@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - hrflow_approval
+    - hrflow_benefits
+    - hrflow_core
+    - hrflow_document
+    - hrflow_employee
+    - hrflow_graphql
+    - hrflow_leave
+    - hrflow_onboarding
+    - hrflow_recruitment
+    - hrflow_reporting
+id: hr_specialist
+label: 'HR Specialist'
+weight: 4
+is_admin: false
+permissions:
+  - 'access hrflow api'
+  - 'upload files'
+  - 'view job postings'
+  - 'view all employees'
+  - 'view sensitive employee data'
+  - 'manage employees'
+  - 'manage organization'
+  - 'manage leave'
+  - 'process hr approvals'
+  - 'view all approvals'
+  - 'manage onboarding'
+  - 'manage benefits'
+  - 'manage documents'
+  - 'view reports'

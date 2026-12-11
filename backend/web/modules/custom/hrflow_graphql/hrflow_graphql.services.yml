@@ -1,0 +1,29 @@
+services:
+  _defaults:
+    autowire: true
+  Drupal\hrflow_graphql\GraphqlServer:
+    arguments:
+      $providers: !tagged_iterator hrflow_graphql.resolver
+      $logger: '@logger.channel.hrflow'
+      $cache: '@cache.default'
+  hrflow_graphql.server: '@Drupal\hrflow_graphql\GraphqlServer'
+  Drupal\hrflow_graphql\Resolver\ViewerResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\EmployeeResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\LeaveResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\ApprovalResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\RecruitmentResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\OnboardingResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\BenefitsResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\DocumentResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\ReportResolver:
+    tags: ['hrflow_graphql.resolver']
+  Drupal\hrflow_graphql\Resolver\AdminResolver:
+    tags: ['hrflow_graphql.resolver']

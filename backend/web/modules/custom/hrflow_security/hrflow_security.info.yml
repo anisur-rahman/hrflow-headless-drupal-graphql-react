@@ -1,0 +1,7 @@
+name: 'HRFlow Security'
+type: module
+description: 'HRFlow roles and permissions, API security headers.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_graphql:hrflow_graphql

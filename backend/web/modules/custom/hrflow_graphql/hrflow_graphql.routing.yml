@@ -1,0 +1,13 @@
+hrflow_graphql.endpoint:
+  path: '/graphql'
+  defaults:
+    _controller: '\Drupal\hrflow_graphql\Controller\GraphqlController::execute'
+  methods: [POST]
+  requirements:
+    # Anonymous requests are allowed so the client can ask "who am I"
+    # (viewer); every other root field requires "access hrflow api", which
+    # GraphqlServer enforces centrally.
+    _access: 'TRUE'
+    _csrf_request_header_token: 'TRUE'
+  options:
+    no_cache: TRUE
