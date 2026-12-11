@@ -21,7 +21,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -59,7 +59,7 @@ jobs:
       SIMPLETEST_BASE_URL: http://127.0.0.1:8888
       BROWSERTEST_OUTPUT_DIRECTORY: /tmp
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -89,7 +89,7 @@ jobs:
     name: Security scanning
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy filesystem scan (vulnerabilities, secrets, misconfig)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -104,7 +104,7 @@ jobs:
     name: Drupal container image
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
       - name: Build image
         uses: docker/build-push-action@v6
@@ -133,7 +133,7 @@ jobs:
       HRFLOW_DEMO_PASSWORD: ci-demo-password-${{ github.run_id }}
       HRFLOW_ADMIN_PASSWORD: ci-admin-password-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ddev/github-action-setup-ddev@v1
         with:
           ddevDir: backend
