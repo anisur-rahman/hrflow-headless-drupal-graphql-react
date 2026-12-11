@@ -1,0 +1,12 @@
+name: 'HRFlow Core'
+type: module
+description: 'Shared HRFlow services: settings, audit logging and notifications.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - drupal:user
+  - drupal:options
+  - drupal:datetime
+  - drupal:file
+  - drupal:serialization
+  - drupal:views

@@ -1,0 +1,7 @@
+name: 'HRFlow Employee & Organization'
+type: module
+description: 'Employees, departments, positions, office locations and employment history.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_core:hrflow_core

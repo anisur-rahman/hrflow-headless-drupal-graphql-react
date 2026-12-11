@@ -1,0 +1,5 @@
+process hr approvals:
+  title: 'Process HR approval queue'
+  description: 'Decide approval steps assigned to the HR role (second level approvals, escalations).'
+view all approvals:
+  title: 'View all approval requests'

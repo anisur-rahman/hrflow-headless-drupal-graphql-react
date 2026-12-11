@@ -1,0 +1,24 @@
+annual_leave_days: 20
+sick_leave_days: 10
+personal_leave_days: 3
+carry_over_max_days: 5
+escalation_days: 3
+holidays:
+  - { date: '2026-01-01', name: "New Year's Day" }
+  - { date: '2026-05-25', name: 'Memorial Day' }
+  - { date: '2026-07-03', name: 'Independence Day (observed)' }
+  - { date: '2026-09-07', name: 'Labor Day' }
+  - { date: '2026-11-26', name: 'Thanksgiving Day' }
+  - { date: '2026-12-25', name: 'Christmas Day' }
+  - { date: '2027-01-01', name: "New Year's Day" }
+  - { date: '2027-05-31', name: 'Memorial Day' }
+  - { date: '2027-07-05', name: 'Independence Day (observed)' }
+  - { date: '2027-09-06', name: 'Labor Day' }
+  - { date: '2027-11-25', name: 'Thanksgiving Day' }
+  - { date: '2027-12-24', name: 'Christmas Day (observed)' }
+open_enrollment_start: '2026-11-01'
+open_enrollment_end: '2026-12-31'
+new_hire_enrollment_days: 30
+rate_limit_per_minute: 300
+max_query_depth: 12
+max_query_complexity: 2000

@@ -1,0 +1,7 @@
+name: 'HRFlow Leave'
+type: module
+description: 'Leave requests, balances, accrual and holiday-aware day calculation.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_approval:hrflow_approval

@@ -1,0 +1,7 @@
+services:
+  _defaults:
+    autowire: true
+  Drupal\hrflow_employee\HrAccess: ~
+  hrflow_employee.access: '@Drupal\hrflow_employee\HrAccess'
+  Drupal\hrflow_employee\EmployeeService: ~
+  hrflow_employee.employee_service: '@Drupal\hrflow_employee\EmployeeService'

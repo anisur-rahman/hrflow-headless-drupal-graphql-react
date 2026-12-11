@@ -1,0 +1,12 @@
+view all employees:
+  title: 'View all employee records'
+  description: 'Without this permission users only see their own record and their reporting line.'
+view sensitive employee data:
+  title: 'View sensitive employee fields'
+  description: 'Salary, date of birth, gender and personal phone of other employees.'
+  restrict access: true
+manage employees:
+  title: 'Create, update and deactivate employees'
+  restrict access: true
+manage organization:
+  title: 'Manage departments, positions and locations'

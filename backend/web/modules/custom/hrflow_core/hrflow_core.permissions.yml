@@ -1,0 +1,7 @@
+administer hrflow:
+  title: 'Administer HRFlow'
+  description: 'Configure HRFlow system settings, workflows and user roles.'
+  restrict access: true
+view audit log:
+  title: 'View the HRFlow audit log'
+  restrict access: true

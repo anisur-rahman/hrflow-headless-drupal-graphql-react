@@ -1,0 +1,3 @@
+manage leave:
+  title: 'Manage all leave requests and balances'
+  restrict access: true

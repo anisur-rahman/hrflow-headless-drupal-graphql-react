@@ -1,0 +1,49 @@
+hrflow_core.settings:
+  type: config_object
+  label: 'HRFlow settings'
+  mapping:
+    annual_leave_days:
+      type: integer
+      label: 'Annual leave entitlement (days)'
+    sick_leave_days:
+      type: integer
+      label: 'Sick leave entitlement (days)'
+    personal_leave_days:
+      type: integer
+      label: 'Personal leave entitlement (days)'
+    carry_over_max_days:
+      type: integer
+      label: 'Maximum annual leave carried over'
+    escalation_days:
+      type: integer
+      label: 'Days before a pending approval escalates'
+    holidays:
+      type: sequence
+      label: 'Company holidays'
+      sequence:
+        type: mapping
+        mapping:
+          date:
+            type: string
+            label: 'Date'
+          name:
+            type: label
+            label: 'Name'
+    open_enrollment_start:
+      type: string
+      label: 'Open enrollment start date'
+    open_enrollment_end:
+      type: string
+      label: 'Open enrollment end date'
+    new_hire_enrollment_days:
+      type: integer
+      label: 'New hire enrollment window (days)'
+    rate_limit_per_minute:
+      type: integer
+      label: 'API requests allowed per user per minute'
+    max_query_depth:
+      type: integer
+      label: 'Maximum GraphQL query depth'
+    max_query_complexity:
+      type: integer
+      label: 'Maximum GraphQL query complexity'

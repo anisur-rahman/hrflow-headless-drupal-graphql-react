@@ -1,0 +1,7 @@
+name: 'HRFlow Approvals'
+type: module
+description: 'Multi-level approval workflow engine with delegation and escalation.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_employee:hrflow_employee

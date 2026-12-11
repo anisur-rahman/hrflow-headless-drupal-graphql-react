@@ -1,0 +1,10 @@
+services:
+  _defaults:
+    autowire: true
+  logger.channel.hrflow:
+    parent: logger.channel_base
+    arguments: ['hrflow']
+  Drupal\hrflow_core\AuditLogger: ~
+  hrflow_core.audit_logger: '@Drupal\hrflow_core\AuditLogger'
+  Drupal\hrflow_core\Notifier: ~
+  hrflow_core.notifier: '@Drupal\hrflow_core\Notifier'
