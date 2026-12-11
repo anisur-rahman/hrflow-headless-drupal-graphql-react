@@ -1,7 +1,21 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   frontend:
+    name: Frontend (lint, types, tests, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -11,11 +25,141 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: GraphQL types are up to date with the Drupal schema
+        run: npm run codegen && git diff --exit-code -- src/graphql/generated
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test:coverage
       - run: npm run build
-      - run: npm test
-  php-lint:
+      - name: npm audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+  backend:
+    name: Backend (PHPCS, PHPStan, PHPUnit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: drupal
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      SIMPLETEST_DB: mysql://root:root@127.0.0.1:3306/drupal
+      SIMPLETEST_BASE_URL: http://127.0.0.1:8888
+      BROWSERTEST_OUTPUT_DIRECTORY: /tmp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, pdo_mysql, zip, intl
+          coverage: none
+          tools: composer:v2
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('backend/composer.lock') }}
+      - run: composer install --no-interaction --prefer-dist
+      - name: PHP_CodeSniffer (Drupal, DrupalPractice)
+        run: composer phpcs
+      - name: PHPStan (level 5)
+        run: composer phpstan -- --no-progress
+      - name: composer audit
+        run: composer audit --locked
+      - name: PHP built-in server for functional tests
+        run: |
+          mkdir -p web/sites/simpletest
+          php -S 127.0.0.1:8888 -t web web/.ht.router.php > /tmp/php-server.log 2>&1 &
+      - name: PHPUnit (unit, kernel, functional)
+        run: vendor/bin/phpunit -c phpunit.xml.dist
+
+  security:
+    name: Security scanning
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: find backend/web/modules/custom -type f \( -name '*.php' -o -name '*.install' \) -exec php -l {} \;
+      - name: Trivy filesystem scan (vulnerabilities, secrets, misconfig)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          skip-dirs: frontend/node_modules,backend/vendor
+          exit-code: '1'
+
+  docker:
+    name: Drupal container image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: infrastructure/docker/drupal/Dockerfile
+          build-contexts: config=infrastructure/docker/drupal
+          tags: hrflow-drupal:ci
+          load: true
+          push: false
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: hrflow-drupal:ci
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+  e2e:
+    name: End-to-end (Playwright + axe)
+    # Full stack in DDEV; heavier, so it runs on main and on demand.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HRFLOW_DEMO_PASSWORD: ci-demo-password-${{ github.run_id }}
+      HRFLOW_ADMIN_PASSWORD: ci-admin-password-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ddev/github-action-setup-ddev@v1
+        with:
+          ddevDir: backend
+          autostart: true
+      - name: Install Drupal and seed demo data
+        working-directory: backend
+        run: |
+          ddev composer install --no-interaction
+          chmod 444 web/sites/default/settings.php
+          ddev drush site:install minimal --site-name=HRFlow --account-name=admin --account-pass="$HRFLOW_ADMIN_PASSWORD" -y
+          ddev drush pm:install hrflow_demo -y
+          ddev drush hrflow:seed --password="$HRFLOW_DEMO_PASSWORD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Run Playwright
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7

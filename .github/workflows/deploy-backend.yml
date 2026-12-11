@@ -1,0 +1,67 @@
+name: Deploy backend (Drupal → ECS)
+
+# Manual only: nothing is deployed to AWS without an explicit run, and the
+# GitHub environment can require reviewer approval for production.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        required: true
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC → AWS IAM role, no long-lived keys.
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+      ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: infrastructure/docker/drupal/Dockerfile
+          build-contexts: config=infrastructure/docker/drupal
+          push: true
+          tags: |
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ inputs.environment }}
+      - name: Render task definition with the new image
+        id: task
+        run: |
+          aws ecs describe-task-definition --task-definition "$ECS_SERVICE" --query taskDefinition > task.json
+          jq --arg img "${{ steps.ecr.outputs.registry }}/$ECR_REPOSITORY:${{ github.sha }}" \
+            '.containerDefinitions[0].image = $img | del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy)' \
+            task.json > task-new.json
+      - name: Deploy to ECS (rolling, waits for stability; circuit breaker rolls back)
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: task-new.json
+          cluster: ${{ env.ECS_CLUSTER }}
+          service: ${{ env.ECS_SERVICE }}
+          wait-for-service-stability: true
+      - name: Database updates and cache rebuild
+        run: |
+          aws ecs run-task --cluster "$ECS_CLUSTER" --launch-type FARGATE \
+            --task-definition "$ECS_SERVICE" \
+            --network-configuration "${{ vars.ECS_NETWORK_CONFIGURATION }}" \
+            --overrides '{"containerOverrides":[{"name":"drupal","command":["drush","deploy","-y"]}]}'
+      - name: Smoke test
+        run: curl --fail --silent --show-error "${{ vars.API_BASE_URL }}/api/health"
