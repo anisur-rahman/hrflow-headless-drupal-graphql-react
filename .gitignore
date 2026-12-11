@@ -1,0 +1,47 @@
+# Secrets and local environment
+.env
+.env.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+._*
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Drupal backend: only custom code and site settings are versioned.
+backend/vendor/
+backend/web/*
+!backend/web/modules/
+backend/web/modules/*
+!backend/web/modules/custom/
+!backend/web/sites/
+backend/web/sites/*
+!backend/web/sites/default/
+backend/web/sites/default/*
+!backend/web/sites/default/settings.php
+!backend/web/sites/default/services.yml
+backend/private/
+backend/drush/Commands/contrib/
+backend/.phpunit.cache/
+backend/phpunit.xml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/playwright/.auth/
+*.tsbuildinfo
+
+# Infrastructure
+infrastructure/terraform/**/.terraform/
+infrastructure/terraform/**/*.tfstate*
+infrastructure/terraform/**/*.tfvars
+!infrastructure/terraform/**/*.tfvars.example
+infrastructure/terraform/**/.terraform.lock.hcl
+backend/recipes/

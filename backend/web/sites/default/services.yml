@@ -1,0 +1,20 @@
+parameters:
+  session.storage.options:
+    gc_probability: 1
+    gc_divisor: 100
+    gc_maxlifetime: 200000
+    cookie_lifetime: 0
+    cookie_samesite: Lax
+  twig.config:
+    debug: false
+  # The React app is served from the same origin (Vite proxy locally,
+  # CloudFront path routing in production), so CORS stays disabled by
+  # default. Enable and restrict origins only for split-origin deployments.
+  cors.config:
+    enabled: false
+    allowedHeaders: ['content-type', 'x-csrf-token']
+    allowedMethods: ['GET', 'POST']
+    allowedOrigins: []
+    exposedHeaders: false
+    maxAge: 600
+    supportsCredentials: true
