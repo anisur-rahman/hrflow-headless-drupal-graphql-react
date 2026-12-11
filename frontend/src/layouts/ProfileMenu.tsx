@@ -24,7 +24,9 @@ export function ProfileMenu() {
         sx={{ borderRadius: 2, p: 0.5, gap: 1.25, display: 'flex' }}
       >
         <PersonAvatar name={name} size={34} />
-        <Box component="span" sx={visuallyHidden}>Account menu:</Box>
+        <Box component="span" sx={visuallyHidden}>
+          Account menu:
+        </Box>
         <Box sx={{ textAlign: 'left', display: { xs: 'none', lg: 'block' } }}>
           <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
             {name}

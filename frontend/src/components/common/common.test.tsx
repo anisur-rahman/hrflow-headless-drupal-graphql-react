@@ -14,7 +14,16 @@ describe('StatusChip', () => {
 describe('ConfirmDialog', () => {
   it('requires a comment when configured', async () => {
     const onConfirm = vi.fn();
-    render(<ConfirmDialog open title="Reject request" comment="required" confirmLabel="Reject" onConfirm={onConfirm} onClose={() => undefined} />);
+    render(
+      <ConfirmDialog
+        open
+        title="Reject request"
+        comment="required"
+        confirmLabel="Reject"
+        onConfirm={onConfirm}
+        onClose={() => undefined}
+      />,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Reject' }));
     expect(onConfirm).not.toHaveBeenCalled();
     expect(screen.getByText('Please explain your decision.')).toBeInTheDocument();

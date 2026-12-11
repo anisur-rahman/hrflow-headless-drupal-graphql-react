@@ -8,7 +8,15 @@ export function PersonAvatar({ name, size = 36, ...rest }: { name: string; size?
   return (
     <Avatar
       {...rest}
-      sx={{ width: size, height: size, fontSize: size * 0.4, fontWeight: 600, bgcolor: color, color: '#fff', ...rest.sx }}
+      sx={{
+        width: size,
+        height: size,
+        fontSize: size * 0.4,
+        fontWeight: 600,
+        bgcolor: color,
+        color: '#fff',
+        ...rest.sx,
+      }}
       aria-hidden
     >
       {initials(name)}

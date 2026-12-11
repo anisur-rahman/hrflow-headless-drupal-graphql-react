@@ -28,17 +28,34 @@ describe('rangesOverlap', () => {
 
 describe('leaveRequestSchema', () => {
   it('rejects an end date before the start date', () => {
-    const result = leaveRequestSchema.safeParse({ leaveType: 'ANNUAL', startDate: '2027-01-15', endDate: '2027-01-11', reason: '' });
+    const result = leaveRequestSchema.safeParse({
+      leaveType: 'ANNUAL',
+      startDate: '2027-01-15',
+      endDate: '2027-01-11',
+      reason: '',
+    });
     expect(result.success).toBe(false);
     expect(result.error?.issues[0].message).toMatch(/End date/);
   });
 
   it('rejects requests spanning two calendar years', () => {
-    const result = leaveRequestSchema.safeParse({ leaveType: 'ANNUAL', startDate: '2026-12-30', endDate: '2027-01-02', reason: '' });
+    const result = leaveRequestSchema.safeParse({
+      leaveType: 'ANNUAL',
+      startDate: '2026-12-30',
+      endDate: '2027-01-02',
+      reason: '',
+    });
     expect(result.success).toBe(false);
   });
 
   it('accepts a valid request', () => {
-    expect(leaveRequestSchema.safeParse({ leaveType: 'SICK', startDate: '2027-01-11', endDate: '2027-01-11', reason: 'Flu' }).success).toBe(true);
+    expect(
+      leaveRequestSchema.safeParse({
+        leaveType: 'SICK',
+        startDate: '2027-01-11',
+        endDate: '2027-01-11',
+        reason: 'Flu',
+      }).success,
+    ).toBe(true);
   });
 });

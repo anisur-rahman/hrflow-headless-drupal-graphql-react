@@ -15,7 +15,16 @@ const balances = {
     data: {
       leaveRequests: { __typename: 'LeaveRequestConnection', total: 0, offset: 0, limit: 1, items: [] },
       leaveBalance: [
-        { __typename: 'LeaveBalance', id: '1', leaveType: 'ANNUAL', year: 2027, entitled: 20, used: 0, pending: 0, available: 3 },
+        {
+          __typename: 'LeaveBalance',
+          id: '1',
+          leaveType: 'ANNUAL',
+          year: 2027,
+          entitled: 20,
+          used: 0,
+          pending: 0,
+          available: 3,
+        },
       ],
     },
   },
@@ -33,14 +42,34 @@ describe('LeaveRequestPage', () => {
     const create: MockedResponse = {
       request: {
         query: CreateLeaveRequestMutation,
-        variables: { input: { leaveType: 'ANNUAL', startDate: '2027-01-11', endDate: '2027-01-15', reason: 'Family vacation' } },
+        variables: {
+          input: {
+            leaveType: 'ANNUAL',
+            startDate: '2027-01-11',
+            endDate: '2027-01-15',
+            reason: 'Family vacation',
+          },
+        },
       },
       result: () => {
         submitted = true;
-        return { data: { createLeaveRequest: { __typename: 'LeaveRequestPayload', id: '1', status: 'PENDING', message: 'Leave request submitted successfully' } } };
+        return {
+          data: {
+            createLeaveRequest: {
+              __typename: 'LeaveRequestPayload',
+              id: '1',
+              status: 'PENDING',
+              message: 'Leave request submitted successfully',
+            },
+          },
+        };
       },
     };
-    renderWithProviders(<LeaveRequestPage />, { mocks: [balances, holidays, balances, holidays, create], route: '/leave/new', path: '/leave/new' });
+    renderWithProviders(<LeaveRequestPage />, {
+      mocks: [balances, holidays, balances, holidays, create],
+      route: '/leave/new',
+      path: '/leave/new',
+    });
 
     await userEvent.type(screen.getByLabelText(/Start date/), '2027-01-11');
     await userEvent.type(screen.getByLabelText(/End date/), '2027-01-15');
@@ -54,7 +83,11 @@ describe('LeaveRequestPage', () => {
   });
 
   it('blocks submission when the end date is before the start date', async () => {
-    renderWithProviders(<LeaveRequestPage />, { mocks: [balances, holidays], route: '/leave/new', path: '/leave/new' });
+    renderWithProviders(<LeaveRequestPage />, {
+      mocks: [balances, holidays],
+      route: '/leave/new',
+      path: '/leave/new',
+    });
     await userEvent.type(screen.getByLabelText(/Start date/), '2027-01-15');
     await userEvent.type(screen.getByLabelText(/End date/), '2027-01-11');
     await userEvent.click(screen.getByRole('button', { name: 'Submit request' }));

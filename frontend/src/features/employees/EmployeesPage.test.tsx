@@ -26,7 +26,13 @@ const employee = (id: string, first: string, last: string) => ({
 const mocks: MockedResponse[] = [
   {
     request: { query: OrganizationOptionsQuery },
-    result: { data: { departments: [{ __typename: 'Department', id: '1', name: 'Engineering', code: 'ENG' }], positions: [], locations: [] } },
+    result: {
+      data: {
+        departments: [{ __typename: 'Department', id: '1', name: 'Engineering', code: 'ENG' }],
+        positions: [],
+        locations: [],
+      },
+    },
   },
   {
     request: { query: EmployeesQuery },
@@ -55,11 +61,20 @@ describe('EmployeesPage (Apollo integration)', () => {
   });
 
   it('shows the add button only to HR', async () => {
-    const { unmount } = renderWithProviders(<EmployeesPage />, { mocks, route: '/employees', path: '/employees' });
+    const { unmount } = renderWithProviders(<EmployeesPage />, {
+      mocks,
+      route: '/employees',
+      path: '/employees',
+    });
     await screen.findByRole('link', { name: 'John Smith' });
     expect(screen.queryByRole('button', { name: 'Add employee' })).not.toBeInTheDocument();
     unmount();
-    renderWithProviders(<EmployeesPage />, { mocks, viewer: testViewer([P.manageEmployees]), route: '/employees', path: '/employees' });
+    renderWithProviders(<EmployeesPage />, {
+      mocks,
+      viewer: testViewer([P.manageEmployees]),
+      route: '/employees',
+      path: '/employees',
+    });
     expect(await screen.findByRole('button', { name: 'Add employee' })).toBeInTheDocument();
   });
 });

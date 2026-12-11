@@ -33,7 +33,10 @@ interface Options {
 }
 
 /** Renders a component with theme, router, Apollo mocks and auth context. */
-export function renderWithProviders(ui: ReactElement, { mocks = [], viewer = testViewer(), route = '/', path = '/' }: Options = {}) {
+export function renderWithProviders(
+  ui: ReactElement,
+  { mocks = [], viewer = testViewer(), route = '/', path = '/' }: Options = {},
+) {
   const auth: AuthContextValue = {
     viewer,
     loading: false,

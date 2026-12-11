@@ -16,10 +16,13 @@ describe('csv', () => {
   });
 
   it('builds rows with a header', () => {
-    const csv = toCsv([{ a: 1, b: 'x' }], [
-      { header: 'A', value: (r) => r.a },
-      { header: 'B', value: (r) => r.b },
-    ]);
+    const csv = toCsv(
+      [{ a: 1, b: 'x' }],
+      [
+        { header: 'A', value: (r) => r.a },
+        { header: 'B', value: (r) => r.b },
+      ],
+    );
     expect(csv).toBe('A,B\r\n1,x');
   });
 });

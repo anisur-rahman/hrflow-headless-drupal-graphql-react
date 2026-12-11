@@ -21,7 +21,12 @@ describe('onboarding step schemas', () => {
   });
 
   it('requires an office location unless remote', () => {
-    const base = { departmentId: '1', positionId: '2', startDate: '2027-01-04', employmentType: 'full_time' as const };
+    const base = {
+      departmentId: '1',
+      positionId: '2',
+      startDate: '2027-01-04',
+      employmentType: 'full_time' as const,
+    };
     expect(step3Schema.safeParse({ ...base, workArrangement: 'remote' }).success).toBe(true);
     const onsite = step3Schema.safeParse({ ...base, workArrangement: 'onsite' });
     expect(onsite.success).toBe(false);
@@ -41,15 +46,23 @@ describe('onboarding step schemas', () => {
 
   it('requires the signature to match the legal name', () => {
     const schema = step9Schema('Wei Nguyen');
-    const accepted = { policiesAcknowledged: true, codeOfConductAcknowledged: true, informationAccurate: true };
+    const accepted = {
+      policiesAcknowledged: true,
+      codeOfConductAcknowledged: true,
+      informationAccurate: true,
+    };
     expect(schema.safeParse({ ...accepted, signature: 'wei nguyen' }).success).toBe(true);
     expect(schema.safeParse({ ...accepted, signature: 'Someone Else' }).success).toBe(false);
-    expect(schema.safeParse({ ...accepted, policiesAcknowledged: false, signature: 'Wei Nguyen' }).success).toBe(false);
+    expect(
+      schema.safeParse({ ...accepted, policiesAcknowledged: false, signature: 'Wei Nguyen' }).success,
+    ).toBe(false);
   });
 
   it('flattens uploaded file ids for the server validator', () => {
     const file = { id: '7', name: 'id.pdf', size: 10, mimeType: 'application/pdf' };
-    expect(step8ToServer({ identification: file, taxForm: { ...file, id: '8' }, certification: null })).toMatchObject({
+    expect(
+      step8ToServer({ identification: file, taxForm: { ...file, id: '8' }, certification: null }),
+    ).toMatchObject({
       identificationFileId: '7',
       taxFormFileId: '8',
       certificationFileId: '',

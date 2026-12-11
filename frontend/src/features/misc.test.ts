@@ -20,8 +20,12 @@ describe('benefit enrollment rules', () => {
   const spouse = { name: 'Sam', relationship: 'spouse' as const, dateOfBirth: '1988-01-01' };
   it('matches dependents to coverage level', () => {
     expect(enrollmentSchema.safeParse({ coverageLevel: 'EMPLOYEE_ONLY', dependents: [] }).success).toBe(true);
-    expect(enrollmentSchema.safeParse({ coverageLevel: 'EMPLOYEE_ONLY', dependents: [child] }).success).toBe(false);
-    expect(enrollmentSchema.safeParse({ coverageLevel: 'FAMILY', dependents: [spouse, child] }).success).toBe(true);
+    expect(enrollmentSchema.safeParse({ coverageLevel: 'EMPLOYEE_ONLY', dependents: [child] }).success).toBe(
+      false,
+    );
+    expect(enrollmentSchema.safeParse({ coverageLevel: 'FAMILY', dependents: [spouse, child] }).success).toBe(
+      true,
+    );
     expect(enrollmentSchema.safeParse({ coverageLevel: 'FAMILY', dependents: [child] }).success).toBe(false);
   });
 });
@@ -34,7 +38,18 @@ describe('recruitment pipeline', () => {
   });
 
   it('validates salary range on job postings', () => {
-    const job = { title: 'Engineer', description: 'Build great software for HR teams.', departmentId: '1', locationId: '', employmentType: 'FULL_TIME', status: 'OPEN', openings: 1, closingDate: '', salaryMin: '90000', salaryMax: '80000' };
+    const job = {
+      title: 'Engineer',
+      description: 'Build great software for HR teams.',
+      departmentId: '1',
+      locationId: '',
+      employmentType: 'FULL_TIME',
+      status: 'OPEN',
+      openings: 1,
+      closingDate: '',
+      salaryMin: '90000',
+      salaryMax: '80000',
+    };
     expect(jobSchema.safeParse(job).success).toBe(false);
     expect(jobSchema.safeParse({ ...job, salaryMax: '120000' }).success).toBe(true);
   });
@@ -45,7 +60,9 @@ describe('employee form schema', () => {
     const result = employeeSchema.safeParse(emptyEmployee);
     expect(result.success).toBe(false);
     const fields = result.error!.issues.map((i) => i.path[0]);
-    expect(fields).toEqual(expect.arrayContaining(['firstName', 'lastName', 'email', 'hireDate', 'departmentId', 'positionId']));
+    expect(fields).toEqual(
+      expect.arrayContaining(['firstName', 'lastName', 'email', 'hireDate', 'departmentId', 'positionId']),
+    );
   });
 });
 
