@@ -53,7 +53,9 @@ final class JobApplication extends HrEntityBase {
     $fields['phone'] = self::stringField('Phone', 32);
     $fields['source'] = self::stringField('Source', 64);
     $fields['stage'] = self::listField('Stage', self::STAGES, 'applied');
-    $fields['rating'] = BaseFieldDefinition::create('integer')->setLabel('Rating')->addPropertyConstraints('value', ['Range' => ['min' => 0, 'max' => 5]]);
+    $fields['rating'] = BaseFieldDefinition::create('integer')
+      ->setLabel('Rating')
+      ->addPropertyConstraints('value', ['Range' => ['min' => 0, 'max' => 5]]);
     $fields['interview_at'] = BaseFieldDefinition::create('timestamp')->setLabel('Interview scheduled at');
     $fields['interviewer'] = self::referenceField('Interviewer', 'hr_employee');
     $fields['notes'] = BaseFieldDefinition::create('string_long')->setLabel('Notes');

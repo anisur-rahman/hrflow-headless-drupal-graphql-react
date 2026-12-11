@@ -29,14 +29,25 @@ use Drupal\views\EntityViewsData;
 )]
 final class BenefitPlan extends HrEntityBase {
 
-  public const TYPES = ['medical' => 'Medical', 'dental' => 'Dental', 'vision' => 'Vision', 'retirement' => 'Retirement', 'life' => 'Life insurance'];
+  public const TYPES = [
+    'medical' => 'Medical',
+    'dental' => 'Dental',
+    'vision' => 'Vision',
+    'retirement' => 'Retirement',
+    'life' => 'Life insurance',
+  ];
   public const COVERAGE = [
     'employee_only' => 'Employee only',
     'employee_spouse' => 'Employee + spouse/partner',
     'employee_children' => 'Employee + children',
     'family' => 'Family',
   ];
-  public const COVERAGE_MULTIPLIER = ['employee_only' => 1.0, 'employee_spouse' => 2.0, 'employee_children' => 1.8, 'family' => 2.8];
+  public const COVERAGE_MULTIPLIER = [
+    'employee_only' => 1.0,
+    'employee_spouse' => 2.0,
+    'employee_children' => 1.8,
+    'family' => 2.8,
+  ];
 
   /**
    * {@inheritdoc}

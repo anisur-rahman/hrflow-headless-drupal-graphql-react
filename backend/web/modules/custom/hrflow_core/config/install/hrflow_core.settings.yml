@@ -20,5 +20,5 @@ open_enrollment_start: '2026-11-01'
 open_enrollment_end: '2026-12-31'
 new_hire_enrollment_days: 30
 rate_limit_per_minute: 300
-max_query_depth: 12
+max_query_depth: 10
 max_query_complexity: 2000

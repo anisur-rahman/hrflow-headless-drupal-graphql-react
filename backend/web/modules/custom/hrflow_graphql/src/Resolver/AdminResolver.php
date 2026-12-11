@@ -21,7 +21,15 @@ final class AdminResolver extends ResolverBase {
   /**
    * Roles that HRFlow administrators may assign.
    */
-  private const ASSIGNABLE_ROLES = ['employee', 'manager', 'hr_specialist', 'recruiter', 'hr_admin', 'auditor', 'system_admin'];
+  private const ASSIGNABLE_ROLES = [
+    'employee',
+    'manager',
+    'hr_specialist',
+    'recruiter',
+    'hr_admin',
+    'auditor',
+    'system_admin',
+  ];
 
   private const SETTINGS = [
     'annualLeaveDays' => 'annual_leave_days',
@@ -131,7 +139,14 @@ final class AdminResolver extends ResolverBase {
     $this->requirePermission($context, 'administer hrflow');
     $input = $args['input'];
     $errors = [];
-    foreach (['annualLeaveDays', 'sickLeaveDays', 'personalLeaveDays', 'carryOverMaxDays', 'escalationDays', 'newHireEnrollmentDays'] as $key) {
+    foreach ([
+      'annualLeaveDays',
+      'sickLeaveDays',
+      'personalLeaveDays',
+      'carryOverMaxDays',
+      'escalationDays',
+      'newHireEnrollmentDays',
+    ] as $key) {
       if (isset($input[$key]) && ($input[$key] < 0 || $input[$key] > 365)) {
         $errors[$key] = 'Enter a value between 0 and 365.';
       }

@@ -25,7 +25,6 @@ use GraphQL\Utils\AST;
 use GraphQL\Utils\BuildSchema;
 use GraphQL\Validator\DocumentValidator;
 use GraphQL\Validator\Rules\DisableIntrospection;
-use GraphQL\Validator\Rules\QueryComplexity;
 use GraphQL\Validator\Rules\QueryDepth;
 use Psr\Log\LoggerInterface;
 
@@ -53,11 +52,26 @@ class GraphqlServer {
    */
   private array $map = [];
 
+  /**
+   * The executable schema (built lazily).
+   */
   private ?Schema $schema = NULL;
 
   /**
+   * Constructs the GraphQL server.
+   *
    * @param iterable<\Drupal\hrflow_graphql\Resolver\ResolverProviderInterface> $providers
    *   Resolver providers (service tag hrflow_graphql.resolver).
+   * @param \Drupal\Core\Session\AccountProxyInterface $currentUser
+   *   The current user.
+   * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
+   *   The entity type manager.
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
+   *   The config factory.
+   * @param \Psr\Log\LoggerInterface $logger
+   *   The HRFlow logger.
+   * @param \Drupal\Core\Cache\CacheBackendInterface $cache
+   *   Cache for the parsed schema AST.
    */
   public function __construct(
     iterable $providers,
@@ -105,14 +119,15 @@ class GraphqlServer {
   public function execute(string $query, ?array $variables = NULL, ?string $operationName = NULL): ExecutionResult {
     $config = $this->configFactory->get('hrflow_core.settings');
     $rules = DocumentValidator::allRules();
-    $rules[QueryDepth::class] = new QueryDepth((int) ($config->get('max_query_depth') ?: 12));
-    $rules[QueryComplexity::class] = new QueryComplexity((int) ($config->get('max_query_complexity') ?: 2000));
+    $rules[QueryDepth::class] = new QueryDepth((int) ($config->get('max_query_depth') ?: 10));
     if (Settings::get('hrflow_environment', 'development') === 'production') {
       $rules[DisableIntrospection::class] = new DisableIntrospection(DisableIntrospection::ENABLED);
     }
     $context = new ResolveContext($this->currentUser, new EntityBuffer($this->entityTypeManager, $this->currentUser));
-    $result = GraphQL::executeQuery($this->schema(), $query, NULL, $context, $variables, $operationName, NULL, $rules);
-    return $result->setErrorFormatter(fn(Error $error) => $this->formatError($error));
+    // Complexity is computed for the operation being executed only.
+    $options = ['maxQueryComplexity' => (int) ($config->get('max_query_complexity') ?: 2000)];
+    $result = GraphQL::executeQuery($this->schema(), $query, NULL, $context, $variables, $operationName, NULL, $rules, $options);
+    return $result->setErrorFormatter(fn(\Throwable $error) => $this->formatError($error instanceof Error ? $error : new Error($error->getMessage(), previous: $error)));
   }
 
   /**
@@ -122,7 +137,9 @@ class GraphqlServer {
     $path = self::schemaPath();
     $cid = 'hrflow_graphql:ast:' . filemtime($path);
     if ($cached = $this->cache->get($cid)) {
-      return AST::fromArray($cached->data);
+      $document = AST::fromArray($cached->data);
+      assert($document instanceof DocumentNode);
+      return $document;
     }
     $document = Parser::parse((string) file_get_contents($path), ['noLocation' => TRUE]);
     $this->cache->set($cid, AST::toArray($document));

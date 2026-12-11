@@ -42,8 +42,12 @@ class ReportService {
       ->condition('l.start_date', $today, '<=')
       ->condition('l.end_date', $today, '>='));
     $openJobs = $count($this->database->select('hr_job_posting', 'j')->fields('j', ['id'])->condition('j.status', 'open'));
-    $candidates = $count($this->database->select('hr_job_application', 'a')->fields('a', ['id'])->condition('a.stage', ['hired', 'rejected'], 'NOT IN'));
-    $onboarding = $count($this->scoped($this->database->select('hr_onboarding', 'o'), 'o.employee', $scope)->fields('o', ['id'])->condition('o.status', ['draft', 'submitted'], 'IN'));
+    $candidates = $count($this->database->select('hr_job_application', 'a')
+      ->fields('a', ['id'])
+      ->condition('a.stage', ['hired', 'rejected'], 'NOT IN'));
+    $onboarding = $count($this->scoped($this->database->select('hr_onboarding', 'o'), 'o.employee', $scope)
+      ->fields('o', ['id'])
+      ->condition('o.status', ['draft', 'submitted'], 'IN'));
 
     return [
       'totalEmployees' => $total,
@@ -152,7 +156,10 @@ class ReportService {
         $months[$row->month] = (int) $row->value;
       }
     }
-    return array_map(fn($label, $value) => ['label' => $label, 'value' => (float) $value], array_keys($months), $months);
+    return array_map(fn($label, $value) => [
+      'label' => $label,
+      'value' => (float) $value,
+    ], array_keys($months), $months);
   }
 
   /**

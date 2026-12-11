@@ -82,6 +82,12 @@ class OnboardingService {
   /**
    * Saves one step (autosave / save and resume).
    *
+   * @param \Drupal\hrflow_onboarding\Entity\OnboardingApplication $application
+   *   The application.
+   * @param int $step
+   *   Step number (1-10).
+   * @param array $stepData
+   *   The step's form values.
    * @param bool $validate
    *   TRUE when the user presses "Next" (step must be valid); FALSE for
    *   autosave of partial input.

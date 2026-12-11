@@ -120,6 +120,8 @@ abstract class ResolverBase implements ResolverProviderInterface {
   /**
    * Maps GraphQL input keys to entity field names.
    *
+   * @param array $input
+   *   GraphQL input object.
    * @param array<string, string> $map
    *   inputKey => field_name.
    * @param string[] $enums

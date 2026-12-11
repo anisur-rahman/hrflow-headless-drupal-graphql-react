@@ -136,14 +136,26 @@ final class ViewerResolver extends ResolverBase {
         $query->condition('status', 'open');
       }
       foreach ($this->entityTypeManager->getStorage('hr_job_posting')->loadMultiple($query->execute()) as $job) {
-        $results[] = ['type' => 'job', 'id' => (string) $job->id(), 'title' => $job->label(), 'subtitle' => $job->get('reference')->value, 'url' => '/recruitment/jobs?job=' . $job->id()];
+        $results[] = [
+          'type' => 'job',
+          'id' => (string) $job->id(),
+          'title' => $job->label(),
+          'subtitle' => $job->get('reference')->value,
+          'url' => '/recruitment/jobs?job=' . $job->id(),
+        ];
       }
     }
 
     $ids = $this->query('hr_document')->condition('title', $term, 'CONTAINS')->range(0, $limit * 3)->execute();
     foreach ($this->entityTypeManager->getStorage('hr_document')->loadMultiple($ids) as $document) {
       if ($document->access('view', $context->account) && count($results) < $limit * 3) {
-        $results[] = ['type' => 'document', 'id' => (string) $document->id(), 'title' => $document->label(), 'subtitle' => $document->get('category')->value, 'url' => '/documents?doc=' . $document->id()];
+        $results[] = [
+          'type' => 'document',
+          'id' => (string) $document->id(),
+          'title' => $document->label(),
+          'subtitle' => $document->get('category')->value,
+          'url' => '/documents?doc=' . $document->id(),
+        ];
       }
     }
     return $results;

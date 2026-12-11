@@ -34,7 +34,12 @@ use Drupal\views\EntityViewsData;
 final class ApprovalRequest extends HrEntityBase {
 
   public const TYPES = ['leave' => 'Leave request', 'onboarding' => 'Onboarding', 'hire' => 'Hiring decision'];
-  public const STATUSES = ['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled'];
+  public const STATUSES = [
+    'pending' => 'Pending',
+    'approved' => 'Approved',
+    'rejected' => 'Rejected',
+    'cancelled' => 'Cancelled',
+  ];
 
   /**
    * {@inheritdoc}

@@ -12,11 +12,16 @@ use Drupal\Core\Entity\EntityConstraintViolationListInterface;
 final class ValidationException extends HrflowException {
 
   /**
+   * Constructs a ValidationException.
+   *
    * @param array<string, string> $fieldErrors
    *   Messages keyed by field name.
+   * @param string|null $message
+   *   Summary message; defaults to the first field error.
    */
-  public function __construct(private readonly array $fieldErrors, string $message = 'Validation failed.') {
-    parent::__construct($message, self::VALIDATION);
+  public function __construct(private readonly array $fieldErrors, ?string $message = NULL) {
+    // The first field message doubles as the summary for API clients.
+    parent::__construct($message ?? (string) (reset($fieldErrors) ?: 'Validation failed.'), self::VALIDATION);
   }
 
   /**

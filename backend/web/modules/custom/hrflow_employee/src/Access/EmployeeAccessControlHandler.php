@@ -27,7 +27,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class EmployeeAccessControlHandler extends EntityAccessControlHandler implements EntityHandlerInterface {
 
-  public function __construct(EntityTypeInterface $entity_type, private readonly HrAccess $hrAccess) {
+  public function __construct(EntityTypeInterface $entity_type, protected HrAccess $hrAccess) {
     parent::__construct($entity_type);
   }
 

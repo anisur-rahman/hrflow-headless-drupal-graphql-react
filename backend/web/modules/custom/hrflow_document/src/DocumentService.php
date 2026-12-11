@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_document;
 
+use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Session\AccountProxyInterface;
@@ -13,7 +14,6 @@ use Drupal\hrflow_core\AuditLogger;
 use Drupal\hrflow_core\Exception\HrflowException;
 use Drupal\hrflow_core\Exception\ValidationException;
 use Drupal\hrflow_document\Entity\HrDocument;
-use Drupal\hrflow_employee\HrAccess;
 
 /**
  * Document lifecycle: create, new version, access checks for files.
@@ -25,7 +25,7 @@ class DocumentService {
     private readonly AccountProxyInterface $currentUser,
     private readonly FileUsageInterface $fileUsage,
     private readonly AuditLogger $auditLogger,
-    private readonly HrAccess $hrAccess,
+    private readonly TimeInterface $time,
   ) {}
 
   /**
@@ -73,7 +73,7 @@ class DocumentService {
     $document->setNewRevision(TRUE);
     $document->setRevisionLogMessage($log ?: ($newFile ? 'New file version' : 'Metadata updated'));
     $document->setRevisionUserId((int) $this->currentUser->id());
-    $document->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+    $document->setRevisionCreationTime($this->time->getRequestTime());
     ValidationException::assertValid($document->validate());
     $document->save();
     if ($newFile) {
@@ -98,7 +98,9 @@ class DocumentService {
       ->condition('id', $document->id())
       ->sort('revision_id', 'DESC')
       ->execute();
-    return array_values($storage->loadMultipleRevisions(array_keys($ids)));
+    /** @var \Drupal\hrflow_document\Entity\HrDocument[] $revisions */
+    $revisions = $storage->loadMultipleRevisions(array_keys($ids));
+    return array_values($revisions);
   }
 
   /**

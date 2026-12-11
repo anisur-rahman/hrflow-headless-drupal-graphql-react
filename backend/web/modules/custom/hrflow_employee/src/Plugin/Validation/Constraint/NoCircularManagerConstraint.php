@@ -17,7 +17,14 @@ use Symfony\Component\Validator\Constraint as SymfonyConstraint;
 )]
 final class NoCircularManagerConstraint extends SymfonyConstraint {
 
+  /**
+   * Message when an employee is set as their own manager.
+   */
   public string $selfMessage = 'An employee cannot be their own manager.';
+
+  /**
+   * Message when the assignment would create a cycle.
+   */
   public string $cycleMessage = 'This manager assignment would create a circular reporting relationship.';
 
 }

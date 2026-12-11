@@ -9,4 +9,4 @@ database:
 composer_version: "2"
 nodejs_version: "22"
 web_environment:
-  - HRFLOW_FRONTEND_ORIGIN=http://localhost:5173
+  - HRFLOW_FRONTEND_ORIGIN=http://localhost:5174

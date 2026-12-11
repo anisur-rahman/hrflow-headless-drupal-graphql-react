@@ -29,15 +29,15 @@ class HrflowException extends \RuntimeException {
   /**
    * Shortcut for access denied errors.
    */
-  public static function forbidden(string $message = 'You are not allowed to perform this action.'): static {
-    return new static($message, self::FORBIDDEN);
+  public static function forbidden(string $message = 'You are not allowed to perform this action.'): self {
+    return new self($message, self::FORBIDDEN);
   }
 
   /**
    * Shortcut for missing records (also used to hide inaccessible records).
    */
-  public static function notFound(string $what = 'Record'): static {
-    return new static($what . ' not found.', self::NOT_FOUND);
+  public static function notFound(string $what = 'Record'): self {
+    return new self($what . ' not found.', self::NOT_FOUND);
   }
 
 }

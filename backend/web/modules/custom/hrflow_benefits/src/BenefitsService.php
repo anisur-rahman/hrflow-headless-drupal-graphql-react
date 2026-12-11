@@ -81,6 +81,12 @@ class BenefitsService {
   /**
    * Enrolls an employee; replaces any active enrollment of the same type.
    *
+   * @param \Drupal\hrflow_employee\Entity\Employee $employee
+   *   The employee.
+   * @param \Drupal\hrflow_benefits\Entity\BenefitPlan $plan
+   *   The plan.
+   * @param string $coverage
+   *   Coverage level key.
    * @param array<int, array{name: string, relationship: string, dateOfBirth: string}> $dependents
    *   Covered dependents.
    */

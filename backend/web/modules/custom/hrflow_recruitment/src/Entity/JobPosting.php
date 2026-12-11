@@ -46,7 +46,10 @@ final class JobPosting extends HrEntityBase {
     $fields['hiring_manager'] = self::referenceField('Hiring manager', 'hr_employee');
     $fields['employment_type'] = self::listField('Employment type', Employee::EMPLOYMENT_TYPES, 'full_time');
     $fields['status'] = self::listField('Status', self::STATUSES, 'draft');
-    $fields['openings'] = BaseFieldDefinition::create('integer')->setLabel('Openings')->setDefaultValue(1)->addPropertyConstraints('value', ['Range' => ['min' => 1, 'max' => 100]]);
+    $fields['openings'] = BaseFieldDefinition::create('integer')
+      ->setLabel('Openings')
+      ->setDefaultValue(1)
+      ->addPropertyConstraints('value', ['Range' => ['min' => 1, 'max' => 100]]);
     $fields['closing_date'] = self::dateField('Closing date');
     $fields['salary_min'] = BaseFieldDefinition::create('decimal')->setLabel('Salary minimum')->setSetting('precision', 12)->setSetting('scale', 2);
     $fields['salary_max'] = BaseFieldDefinition::create('decimal')->setLabel('Salary maximum')->setSetting('precision', 12)->setSetting('scale', 2);

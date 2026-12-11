@@ -28,6 +28,7 @@ final class NoCircularManagerConstraintValidator extends ConstraintValidator imp
    * {@inheritdoc}
    */
   public function validate(mixed $items, Constraint $constraint): void {
+    assert($constraint instanceof NoCircularManagerConstraint);
     /** @var \Drupal\Core\Field\FieldItemListInterface $items */
     $managerId = (int) $items->target_id;
     $employee = $items->getEntity();

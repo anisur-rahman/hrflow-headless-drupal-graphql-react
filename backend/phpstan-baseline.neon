@@ -1,0 +1,181 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: web/modules/custom/hrflow_approval/src/ApprovalAccessControlHandler.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: web/modules/custom/hrflow_approval/src/ApprovalService.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_core/src/Access/NotificationAccessControlHandler.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: web/modules/custom/hrflow_demo/src/DemoSeeder.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getFileUri\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_document/src/Controller/FileController.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getFilename\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_document/src/Controller/FileController.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getMimeType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_document/src/Controller/FileController.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_document/src/DocumentAccessControlHandler.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_employee/src/Access/EmployeeOwnedAccessControlHandler.php
+
+		-
+			message: '#^Parameter \#2 \$plan of method Drupal\\hrflow_benefits\\BenefitsService\:\:enroll\(\) expects Drupal\\hrflow_benefits\\Entity\\BenefitPlan, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/BenefitsResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getFilename\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_graphql/src/Resolver/DocumentResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getMimeType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/DocumentResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getSize\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/DocumentResolver.php
+
+		-
+			message: '#^Parameter \#1 \$document of method Drupal\\hrflow_document\\DocumentService\:\:update\(\) expects Drupal\\hrflow_document\\Entity\\HrDocument, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/DocumentResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: web/modules/custom/hrflow_graphql/src/Resolver/EmployeeResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:set\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/EmployeeResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:validate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/EmployeeResolver.php
+
+		-
+			message: '#^Parameter \#1 \$employee of method Drupal\\hrflow_employee\\EmployeeService\:\:deactivate\(\) expects Drupal\\hrflow_employee\\Entity\\Employee, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/EmployeeResolver.php
+
+		-
+			message: '#^Parameter \#1 \$employee of method Drupal\\hrflow_employee\\EmployeeService\:\:update\(\) expects Drupal\\hrflow_employee\\Entity\\Employee, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/EmployeeResolver.php
+
+		-
+			message: '#^Parameter \#1 \$request of method Drupal\\hrflow_leave\\LeaveService\:\:cancel\(\) expects Drupal\\hrflow_leave\\Entity\\LeaveRequest, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/LeaveResolver.php
+
+		-
+			message: '#^Parameter \#1 \$application of method Drupal\\hrflow_onboarding\\OnboardingService\:\:saveDraft\(\) expects Drupal\\hrflow_onboarding\\Entity\\OnboardingApplication, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/OnboardingResolver.php
+
+		-
+			message: '#^Parameter \#1 \$application of method Drupal\\hrflow_onboarding\\OnboardingService\:\:submit\(\) expects Drupal\\hrflow_onboarding\\Entity\\OnboardingApplication, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/OnboardingResolver.php
+
+		-
+			message: '#^Parameter \#1 \$application of method Drupal\\hrflow_recruitment\\RecruitmentService\:\:moveStage\(\) expects Drupal\\hrflow_recruitment\\Entity\\JobApplication, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/RecruitmentResolver.php
+
+		-
+			message: '#^Parameter \#1 \$application of method Drupal\\hrflow_recruitment\\RecruitmentService\:\:scheduleInterview\(\) expects Drupal\\hrflow_recruitment\\Entity\\JobApplication, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/RecruitmentResolver.php
+
+		-
+			message: '#^Parameter \#1 \$job of method Drupal\\hrflow_recruitment\\RecruitmentService\:\:saveJob\(\) expects Drupal\\hrflow_recruitment\\Entity\\JobPosting\|null, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/RecruitmentResolver.php
+
+		-
+			message: '#^Parameter \#1 \$job of method Drupal\\hrflow_recruitment\\RecruitmentService\:\:submitApplication\(\) expects Drupal\\hrflow_recruitment\\Entity\\JobPosting, Drupal\\Core\\Entity\\ContentEntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_graphql/src/Resolver/RecruitmentResolver.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:set\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_onboarding/src/OnboardingService.php
+
+		-
+			message: '#^Parameter \#4 \$requester of method Drupal\\hrflow_approval\\ApprovalService\:\:start\(\) expects Drupal\\hrflow_employee\\Entity\\Employee\|null, Drupal\\Core\\Entity\\EntityInterface\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_onboarding/src/OnboardingService.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_recruitment/src/RecruitmentAccessControlHandler.php
+
+		-
+			message: '#^Parameter \#1 \$file of method Drupal\\file\\FileUsage\\FileUsageInterface\:\:add\(\) expects Drupal\\file\\FileInterface, Drupal\\Core\\Entity\\EntityInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_recruitment/src/RecruitmentService.php

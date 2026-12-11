@@ -1,0 +1,62 @@
+# PHPStan level 5 for custom modules. phpstan-baseline.neon only contains
+# entity type-narrowing reports (storage/field APIs return EntityInterface);
+# new code must not add baseline entries.
+includes:
+  - phpstan-baseline.neon
+parameters:
+  level: 5
+  paths:
+    - web/modules/custom
+  excludePaths:
+    - web/modules/custom/*/tests/*
+  drupal:
+    entityMapping:
+      hr_audit_log:
+        class: Drupal\hrflow_core\Entity\AuditLog
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_notification:
+        class: Drupal\hrflow_core\Entity\Notification
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_department:
+        class: Drupal\hrflow_employee\Entity\Department
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_position:
+        class: Drupal\hrflow_employee\Entity\Position
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_location:
+        class: Drupal\hrflow_employee\Entity\Location
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_employee:
+        class: Drupal\hrflow_employee\Entity\Employee
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_employment_history:
+        class: Drupal\hrflow_employee\Entity\EmploymentHistory
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_approval:
+        class: Drupal\hrflow_approval\Entity\ApprovalRequest
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_leave_request:
+        class: Drupal\hrflow_leave\Entity\LeaveRequest
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_leave_balance:
+        class: Drupal\hrflow_leave\Entity\LeaveBalance
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_job_posting:
+        class: Drupal\hrflow_recruitment\Entity\JobPosting
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_job_application:
+        class: Drupal\hrflow_recruitment\Entity\JobApplication
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_onboarding:
+        class: Drupal\hrflow_onboarding\Entity\OnboardingApplication
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_benefit_plan:
+        class: Drupal\hrflow_benefits\Entity\BenefitPlan
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_benefit_enrollment:
+        class: Drupal\hrflow_benefits\Entity\BenefitEnrollment
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      hr_document:
+        class: Drupal\hrflow_document\Entity\HrDocument
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+  treatPhpDocTypesAsCertain: false

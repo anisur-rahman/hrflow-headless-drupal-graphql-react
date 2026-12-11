@@ -28,7 +28,11 @@ class FileUploadService {
     'png' => ['image/png'],
     'jpg' => ['image/jpeg'],
     'jpeg' => ['image/jpeg'],
-    'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip', 'application/octet-stream'],
+    'docx' => [
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'application/zip',
+      'application/octet-stream',
+    ],
     'txt' => ['text/plain'],
   ];
 

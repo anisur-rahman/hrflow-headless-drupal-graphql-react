@@ -7,7 +7,6 @@ namespace Drupal\hrflow_graphql\Resolver;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\hrflow_core\AuditLogger;
-use Drupal\hrflow_core\Exception\HrflowException;
 use Drupal\hrflow_core\Exception\ValidationException;
 use Drupal\hrflow_employee\EmployeeService;
 use Drupal\hrflow_employee\Entity\Employee;

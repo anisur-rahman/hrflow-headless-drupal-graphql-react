@@ -26,8 +26,8 @@ final class NotificationMailWorker extends QueueWorkerBase implements ContainerF
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly MailManagerInterface $mailManager,
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected MailManagerInterface $mailManager,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }

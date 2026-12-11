@@ -29,8 +29,18 @@ use Drupal\views\EntityViewsData;
 )]
 final class LeaveRequest extends HrEntityBase {
 
-  public const TYPES = ['annual' => 'Annual leave', 'sick' => 'Sick leave', 'personal' => 'Personal leave', 'unpaid' => 'Unpaid leave'];
-  public const STATUSES = ['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled'];
+  public const TYPES = [
+    'annual' => 'Annual leave',
+    'sick' => 'Sick leave',
+    'personal' => 'Personal leave',
+    'unpaid' => 'Unpaid leave',
+  ];
+  public const STATUSES = [
+    'pending' => 'Pending',
+    'approved' => 'Approved',
+    'rejected' => 'Rejected',
+    'cancelled' => 'Cancelled',
+  ];
 
   /**
    * {@inheritdoc}

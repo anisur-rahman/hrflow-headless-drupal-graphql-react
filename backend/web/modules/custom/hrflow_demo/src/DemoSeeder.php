@@ -11,7 +11,7 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\State\StateInterface;
 use Drupal\hrflow_approval\ApprovalService;
 use Drupal\hrflow_core\AuditLogger;
-use Drupal\hrflow_core\Notifier;
+use Drupal\file\FileUsage\FileUsageInterface;
 use Drupal\hrflow_employee\Entity\Employee;
 use Drupal\hrflow_leave\BusinessDayCalculator;
 use Drupal\hrflow_leave\LeaveService;
@@ -36,17 +36,137 @@ final class DemoSeeder {
     'auditor.demo' => ['employee', 'auditor'],
   ];
 
-  private const FIRST = ['James', 'Mary', 'Robert', 'Patricia', 'John', 'Jennifer', 'Michael', 'Linda', 'David', 'Elizabeth', 'William', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles', 'Karen', 'Aisha', 'Wei', 'Carlos', 'Priya', 'Mohammed', 'Yuki', 'Olga', 'Kwame', 'Sofia', 'Arjun', 'Fatima', 'Lucas', 'Emma', 'Noah', 'Olivia', 'Liam', 'Ava', 'Mateo', 'Zara', 'Hiro', 'Amara', 'Diego', 'Ingrid', 'Rahul', 'Leila', 'Tomas', 'Nia', 'Andre', 'Mei', 'Omar'];
-  private const LAST = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores', 'Patel', 'Kim', 'Chen', 'Okafor', 'Ivanova', 'Rahman', 'Silva', 'Mensah', 'Tanaka', 'Novak'];
+  private const FIRST = [
+    'James',
+    'Mary',
+    'Robert',
+    'Patricia',
+    'John',
+    'Jennifer',
+    'Michael',
+    'Linda',
+    'David',
+    'Elizabeth',
+    'William',
+    'Barbara',
+    'Richard',
+    'Susan',
+    'Joseph',
+    'Jessica',
+    'Thomas',
+    'Sarah',
+    'Charles',
+    'Karen',
+    'Aisha',
+    'Wei',
+    'Carlos',
+    'Priya',
+    'Mohammed',
+    'Yuki',
+    'Olga',
+    'Kwame',
+    'Sofia',
+    'Arjun',
+    'Fatima',
+    'Lucas',
+    'Emma',
+    'Noah',
+    'Olivia',
+    'Liam',
+    'Ava',
+    'Mateo',
+    'Zara',
+    'Hiro',
+    'Amara',
+    'Diego',
+    'Ingrid',
+    'Rahul',
+    'Leila',
+    'Tomas',
+    'Nia',
+    'Andre',
+    'Mei',
+    'Omar',
+  ];
+  private const LAST = [
+    'Smith',
+    'Johnson',
+    'Williams',
+    'Brown',
+    'Jones',
+    'Garcia',
+    'Miller',
+    'Davis',
+    'Rodriguez',
+    'Martinez',
+    'Hernandez',
+    'Lopez',
+    'Gonzalez',
+    'Wilson',
+    'Anderson',
+    'Thomas',
+    'Taylor',
+    'Moore',
+    'Jackson',
+    'Martin',
+    'Lee',
+    'Perez',
+    'Thompson',
+    'White',
+    'Harris',
+    'Sanchez',
+    'Clark',
+    'Ramirez',
+    'Lewis',
+    'Robinson',
+    'Walker',
+    'Young',
+    'Allen',
+    'King',
+    'Wright',
+    'Scott',
+    'Torres',
+    'Nguyen',
+    'Hill',
+    'Flores',
+    'Patel',
+    'Kim',
+    'Chen',
+    'Okafor',
+    'Ivanova',
+    'Rahman',
+    'Silva',
+    'Mensah',
+    'Tanaka',
+    'Novak',
+  ];
 
   private const LOCATIONS = [
-    ['Washington HQ', '1200 Constitution Ave NW', 'Washington', 'DC', 'United States', 'America/New_York', 38.8921, -77.0302],
+    [
+      'Washington HQ',
+      '1200 Constitution Ave NW',
+      'Washington',
+      'DC',
+      'United States',
+      'America/New_York',
+      38.8921,
+      -77.0302,
+    ],
     ['New York Office', '350 5th Ave', 'New York', 'NY', 'United States', 'America/New_York', 40.7484, -73.9857],
     ['Chicago Office', '233 S Wacker Dr', 'Chicago', 'IL', 'United States', 'America/Chicago', 41.8789, -87.6359],
     ['Austin Office', '500 W 2nd St', 'Austin', 'TX', 'United States', 'America/Chicago', 30.2659, -97.7487],
     ['Denver Office', '1700 Lincoln St', 'Denver', 'CO', 'United States', 'America/Denver', 39.7439, -104.9867],
     ['Seattle Office', '400 Broad St', 'Seattle', 'WA', 'United States', 'America/Los_Angeles', 47.6205, -122.3493],
-    ['San Francisco Office', '1 Market St', 'San Francisco', 'CA', 'United States', 'America/Los_Angeles', 37.7941, -122.3951],
+    [
+      'San Francisco Office',
+      '1 Market St',
+      'San Francisco',
+      'CA',
+      'United States',
+      'America/Los_Angeles',
+      37.7941,
+      -122.3951,
+    ],
     ['Atlanta Office', '191 Peachtree St NE', 'Atlanta', 'GA', 'United States', 'America/New_York', 33.7590, -84.3867],
     ['Boston Office', '1 Lincoln St', 'Boston', 'MA', 'United States', 'America/New_York', 42.3539, -71.0574],
     ['Remote (US)', '', '', '', 'United States', 'America/New_York', NULL, NULL],
@@ -59,8 +179,21 @@ final class DemoSeeder {
     'EXEC' => ['Executive Office', ['Chief Executive Officer', 'Chief of Staff', 'Executive Assistant']],
     'HR' => ['Human Resources', ['HR Director', 'HR Specialist', 'HR Generalist', 'Benefits Coordinator']],
     'TA' => ['Talent Acquisition', ['Talent Acquisition Lead', 'Recruiter', 'Recruiting Coordinator']],
-    'ENG' => ['Engineering', ['VP of Engineering', 'Senior Software Engineer', 'Software Engineer', 'React Developer', 'Drupal Developer', 'QA Engineer']],
-    'IT' => ['Information Technology', ['IT Director', 'Systems Administrator', 'Help Desk Analyst', 'Security Engineer']],
+    'ENG' => [
+      'Engineering',
+      [
+        'VP of Engineering',
+        'Senior Software Engineer',
+        'Software Engineer',
+        'React Developer',
+        'Drupal Developer',
+        'QA Engineer',
+      ],
+    ],
+    'IT' => [
+      'Information Technology',
+      ['IT Director', 'Systems Administrator', 'Help Desk Analyst', 'Security Engineer'],
+    ],
     'FIN' => ['Finance', ['Finance Director', 'Financial Analyst', 'Accountant']],
     'MKT' => ['Marketing', ['Marketing Director', 'Content Strategist', 'Marketing Specialist']],
     'SALES' => ['Sales', ['Sales Director', 'Account Executive', 'Sales Development Rep']],
@@ -92,6 +225,9 @@ final class DemoSeeder {
    */
   private array $log = [];
 
+  /**
+   * Midnight today (seed dates are relative to it).
+   */
   private int $today;
 
   public function __construct(
@@ -100,7 +236,7 @@ final class DemoSeeder {
     private readonly LeaveService $leaveService,
     private readonly BusinessDayCalculator $calculator,
     private readonly ApprovalService $approvalService,
-    private readonly Notifier $notifier,
+    private readonly FileUsageInterface $fileUsage,
     private readonly AuditLogger $auditLogger,
     private readonly FileSystemInterface $fileSystem,
   ) {
@@ -152,7 +288,10 @@ final class DemoSeeder {
     $positions = [];
     $grades = ['E1', 'M3', 'P4', 'P3', 'P2', 'P1'];
     foreach (self::DEPARTMENTS as $code => [$name, $titles]) {
-      $department = $this->findOrCreate('hr_department', ['code' => $code], ['name' => $name, 'description' => "$name department (synthetic)."]);
+      $department = $this->findOrCreate('hr_department', ['code' => $code], [
+        'name' => $name,
+        'description' => "$name department (synthetic).",
+      ]);
       $departments[$code] = $department;
       foreach ($titles as $i => $title) {
         $base = $i === 0 ? 150000 : 120000 - $i * 12000;
@@ -210,7 +349,23 @@ final class DemoSeeder {
   private function seedEmployees(int $total, array $departments, array $positions, array $locations): array {
     $storage = $this->entityTypeManager->getStorage('hr_employee');
     $codes = array_keys(self::DEPARTMENTS);
-    $weights = ['EXEC' => 1, 'HR' => 3, 'TA' => 2, 'ENG' => 10, 'IT' => 4, 'FIN' => 3, 'MKT' => 3, 'SALES' => 6, 'OPS' => 3, 'LEGAL' => 1, 'PROD' => 3, 'DES' => 2, 'CS' => 5, 'DATA' => 3, 'PMO' => 2];
+    $weights = [
+      'EXEC' => 1,
+      'HR' => 3,
+      'TA' => 2,
+      'ENG' => 10,
+      'IT' => 4,
+      'FIN' => 3,
+      'MKT' => 3,
+      'SALES' => 6,
+      'OPS' => 3,
+      'LEGAL' => 1,
+      'PROD' => 3,
+      'DES' => 2,
+      'CS' => 5,
+      'DATA' => 3,
+      'PMO' => 2,
+    ];
     $bag = [];
     foreach ($weights as $code => $weight) {
       $bag = array_merge($bag, array_fill(0, $weight, $code));
@@ -339,7 +494,11 @@ final class DemoSeeder {
     ];
     foreach (self::DEMO_USERS as $name => $roles) {
       $accounts = $userStorage->loadByProperties(['name' => $name]);
-      $user = $accounts ? reset($accounts) : $userStorage->create(['name' => $name, 'mail' => "$name@hrflow.example", 'status' => 1]);
+      $user = $accounts ? reset($accounts) : $userStorage->create([
+        'name' => $name,
+        'mail' => "$name@hrflow.example",
+        'status' => 1,
+      ]);
       $user->setPassword($password);
       foreach ($roles as $role) {
         $user->addRole($role);
@@ -386,7 +545,19 @@ final class DemoSeeder {
         'salary_max' => $position->get('salary_max')->value,
       ]);
     }
-    $stages = ['applied', 'applied', 'applied', 'screening', 'screening', 'interview', 'interview', 'offer', 'hired', 'rejected', 'rejected'];
+    $stages = [
+      'applied',
+      'applied',
+      'applied',
+      'screening',
+      'screening',
+      'interview',
+      'interview',
+      'offer',
+      'hired',
+      'rejected',
+      'rejected',
+    ];
     $sources = ['LinkedIn', 'Referral', 'Company website', 'Indeed', 'University fair'];
     $open = array_values(array_filter($jobs, fn($j) => $j->get('status')->value !== 'draft'));
     for ($i = 1; $i <= 300; $i++) {
@@ -394,9 +565,16 @@ final class DemoSeeder {
       $stage = $stages[mt_rand(0, count($stages) - 1)];
       $name = self::FIRST[mt_rand(0, count(self::FIRST) - 1)] . ' ' . self::LAST[mt_rand(0, count(self::LAST) - 1)];
       $created = strtotime('-' . mt_rand(1, 120) . ' days', $this->today);
-      $history = [['stage' => 'applied', 'note' => 'Application received', 'by' => 'recruiter.demo', 'at' => date('c', $created)]];
+      $history = [
+        ['stage' => 'applied', 'note' => 'Application received', 'by' => 'recruiter.demo', 'at' => date('c', $created)],
+      ];
       if ($stage !== 'applied') {
-        $history[] = ['stage' => $stage, 'note' => 'Moved to ' . $stage, 'by' => 'recruiter.demo', 'at' => date('c', $created + 86400 * mt_rand(1, 20))];
+        $history[] = [
+          'stage' => $stage,
+          'note' => 'Moved to ' . $stage,
+          'by' => 'recruiter.demo',
+          'at' => date('c', $created + 86400 * mt_rand(1, 20)),
+        ];
       }
       $application = $this->findOrCreate('hr_job_application', ['email' => sprintf('candidate%03d@candidates.example', $i)], [
         'job' => $job->id(),
@@ -427,7 +605,16 @@ final class DemoSeeder {
     $active = array_values(array_filter($employees, fn(Employee $e) => $e->get('status')->value !== 'inactive' && $e->get('manager')->target_id));
     shuffle($active);
     $demo = $this->demoEmployee('employee.demo');
-    $reasons = ['Family vacation', 'Medical appointment', 'Personal matters', 'Visiting relatives', 'Flu', 'Moving house', 'Wedding', 'Conference recovery'];
+    $reasons = [
+      'Family vacation',
+      'Medical appointment',
+      'Personal matters',
+      'Visiting relatives',
+      'Flu',
+      'Moving house',
+      'Wedding',
+      'Conference recovery',
+    ];
     $types = ['annual', 'annual', 'annual', 'sick', 'sick', 'personal', 'unpaid'];
     $count = 0;
     $approvals = 0;
@@ -487,7 +674,13 @@ final class DemoSeeder {
         $approval->set('status', $status);
         $approval->set('decided', $request->get('decided')->value);
         $history = $approval->json('history');
-        $history[] = ['action' => $status, 'level' => 1, 'actor' => $manager?->label() ?? 'HR', 'comment' => (string) $request->get('decision_comment')->value, 'at' => date('c', (int) $request->get('decided')->value)];
+        $history[] = [
+          'action' => $status,
+          'level' => 1,
+          'actor' => $manager?->label() ?? 'HR',
+          'comment' => (string) $request->get('decision_comment')->value,
+          'at' => date('c', (int) $request->get('decided')->value),
+        ];
         $approval->setJson('history', $history);
         $approval->save();
         $this->auditLogger->log('leave.' . $status, $request, ucfirst($status) . ' ' . $request->label());
@@ -524,12 +717,26 @@ final class DemoSeeder {
         'submitted' => $status === 'draft' ? NULL : strtotime('-' . mt_rand(1, 30) . ' days', $this->today),
       ]);
       $application->setJson('data', [
-        1 => ['firstName' => $employee->get('first_name')->value, 'lastName' => $employee->get('last_name')->value, 'dateOfBirth' => $employee->get('date_of_birth')->value, 'maritalStatus' => 'single'],
-        2 => ['email' => $employee->get('email')->value, 'phone' => $employee->get('phone')->value, 'city' => 'Washington', 'state' => 'DC', 'country' => 'US'],
+        1 => [
+          'firstName' => $employee->get('first_name')->value,
+          'lastName' => $employee->get('last_name')->value,
+          'dateOfBirth' => $employee->get('date_of_birth')->value,
+          'maritalStatus' => 'single',
+        ],
+        2 => [
+          'email' => $employee->get('email')->value,
+          'phone' => $employee->get('phone')->value,
+          'city' => 'Washington',
+          'state' => 'DC',
+          'country' => 'US',
+        ],
       ]);
       $application->save();
       if ($status === 'submitted') {
-        $this->approvalService->start('onboarding', 'hr_onboarding', (int) $application->id(), $employee, ['manager', 'hr'], 'Onboarding ' . $application->label() . ' – ' . $employee->label(), 'Ten-step onboarding submitted for review.');
+        $title = 'Onboarding ' . $application->label() . ' – ' . $employee->label();
+        $levels = ['manager', 'hr'];
+        $summary = 'Ten-step onboarding submitted for review.';
+        $this->approvalService->start('onboarding', 'hr_onboarding', (int) $application->id(), $employee, $levels, $title, $summary);
         $submitted++;
       }
     }
@@ -550,7 +757,11 @@ final class DemoSeeder {
     foreach ($plans as $plan) {
       $byType[$plan->get('plan_type')->value][] = $plan;
     }
-    $eligible = array_values(array_filter($employees, fn(Employee $e) => $e->get('status')->value !== 'inactive' && in_array($e->get('employment_type')->value, ['full_time', 'part_time'], TRUE)));
+    $eligible = array_values(array_filter(
+      $employees,
+      fn(Employee $e) => $e->get('status')->value !== 'inactive'
+        && in_array($e->get('employment_type')->value, ['full_time', 'part_time'], TRUE),
+    ));
     $storage = $this->entityTypeManager->getStorage('hr_benefit_enrollment');
     $count = 0;
     $demo = $this->demoEmployee('employee.demo');
@@ -562,14 +773,33 @@ final class DemoSeeder {
         $plan = $byType[$type][mt_rand(0, count($byType[$type]) - 1)];
         $coverage = ['employee_only', 'employee_only', 'employee_spouse', 'family'][mt_rand(0, 3)];
         $dependents = match ($coverage) {
-          'employee_spouse' => [['name' => 'Alex ' . $employee->get('last_name')->value, 'relationship' => 'spouse', 'dateOfBirth' => '1988-04-12']],
+          'employee_spouse' => [
+            [
+              'name' => 'Alex ' . $employee->get('last_name')->value,
+              'relationship' => 'spouse',
+              'dateOfBirth' => '1988-04-12',
+            ],
+          ],
           'family' => [
-            ['name' => 'Sam ' . $employee->get('last_name')->value, 'relationship' => 'spouse', 'dateOfBirth' => '1987-09-30'],
-            ['name' => 'Riley ' . $employee->get('last_name')->value, 'relationship' => 'child', 'dateOfBirth' => '2016-06-01'],
+            [
+              'name' => 'Sam ' . $employee->get('last_name')->value,
+              'relationship' => 'spouse',
+              'dateOfBirth' => '1987-09-30',
+            ],
+            [
+              'name' => 'Riley ' . $employee->get('last_name')->value,
+              'relationship' => 'child',
+              'dateOfBirth' => '2016-06-01',
+            ],
           ],
           default => [],
         };
-        $multiplier = ['employee_only' => 1.0, 'employee_spouse' => 2.0, 'employee_children' => 1.8, 'family' => 2.8][$coverage];
+        $multiplier = [
+          'employee_only' => 1.0,
+          'employee_spouse' => 2.0,
+          'employee_children' => 1.8,
+          'family' => 2.8,
+        ][$coverage];
         $storage->create([
           'employee' => $employee->id(),
           'plan' => $plan->id(),
@@ -620,7 +850,13 @@ final class DemoSeeder {
     foreach ($docs as $i => [$title, $category, $access, $employee]) {
       $name = preg_replace('/[^a-z0-9]+/', '-', strtolower($title));
       $uri = $this->fileSystem->saveData($this->pdf($title), "$directory/$name.pdf", FileExists::Replace);
-      $file = $this->entityTypeManager->getStorage('file')->create(['uri' => $uri, 'filename' => "$name.pdf", 'filemime' => 'application/pdf', 'uid' => 1, 'status' => 1]);
+      $file = $this->entityTypeManager->getStorage('file')->create([
+        'uri' => $uri,
+        'filename' => "$name.pdf",
+        'filemime' => 'application/pdf',
+        'uid' => 1,
+        'status' => 1,
+      ]);
       $file->save();
       $document = $documentStorage->create([
         'title' => $title,
@@ -634,18 +870,24 @@ final class DemoSeeder {
         'revision_log_message' => 'Initial version',
       ]);
       $document->save();
-      \Drupal::service('file.usage')->add($file, 'hrflow_document', 'hr_document', $document->id());
+      $this->fileUsage->add($file, 'hrflow_document', 'hr_document', $document->id());
       if ($i === 0) {
         // Second version to demonstrate version history.
         $uri2 = $this->fileSystem->saveData($this->pdf($title . ' (v2)'), "$directory/$name-v2.pdf", FileExists::Replace);
-        $file2 = $this->entityTypeManager->getStorage('file')->create(['uri' => $uri2, 'filename' => "$name-v2.pdf", 'filemime' => 'application/pdf', 'uid' => 1, 'status' => 1]);
+        $file2 = $this->entityTypeManager->getStorage('file')->create([
+          'uri' => $uri2,
+          'filename' => "$name-v2.pdf",
+          'filemime' => 'application/pdf',
+          'uid' => 1,
+          'status' => 1,
+        ]);
         $file2->save();
         $document->setNewRevision(TRUE);
         $document->set('file', $file2->id());
         $document->set('version', 2);
         $document->setRevisionLogMessage('Updated holiday section');
         $document->save();
-        \Drupal::service('file.usage')->add($file2, 'hrflow_document', 'hr_document', $document->id());
+        $this->fileUsage->add($file2, 'hrflow_document', 'hr_document', $document->id());
       }
     }
     $this->state->set('hrflow_demo.documents', TRUE);

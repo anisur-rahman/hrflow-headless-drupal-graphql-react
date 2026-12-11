@@ -55,6 +55,10 @@ class ApprovalService {
    *   Employee the request is about / submitted by.
    * @param string[] $levels
    *   Ordered approver roles: "manager" or "hr".
+   * @param string $title
+   *   Title shown in the approval inbox.
+   * @param string $summary
+   *   Optional details.
    */
   public function start(string $type, string $targetType, int $targetId, ?Employee $requester, array $levels, string $title, string $summary = ''): ApprovalRequest {
     /** @var \Drupal\hrflow_approval\Entity\ApprovalRequest $approval */

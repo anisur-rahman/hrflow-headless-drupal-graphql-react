@@ -34,6 +34,10 @@ final class ReportResolver extends ResolverBase {
           $stats = $this->reportService->dashboard($scope);
           $stats['scope'] = $label;
           $stats['pendingApprovals'] = $this->pendingApprovals($c);
+          // Candidate pipeline numbers are recruitment data.
+          if (!$c->account->hasPermission('manage recruitment')) {
+            $stats['activeCandidates'] = 0;
+          }
           $stats['recentActivity'] = [];
           if ($c->account->hasPermission('view audit log')) {
             $ids = $this->query('hr_audit_log')->sort('id', 'DESC')->range(0, 8)->execute();

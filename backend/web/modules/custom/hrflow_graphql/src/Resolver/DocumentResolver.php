@@ -43,7 +43,12 @@ final class DocumentResolver extends ResolverBase {
         ], ['category', 'accessLevel'])),
         'updateDocument' => fn($s, array $a, ResolveContext $c) => $this->documentService->update(
           $this->loadAccessible('hr_document', $a['id'], $c, 'Document', 'update'),
-          self::mapInput($a['input'], ['title' => 'title', 'description' => 'description', 'accessLevel' => 'access_level', 'fileId' => 'file'], ['accessLevel']),
+          self::mapInput($a['input'], [
+            'title' => 'title',
+            'description' => 'description',
+            'accessLevel' => 'access_level',
+            'fileId' => 'file',
+          ], ['accessLevel']),
           (string) ($a['input']['log'] ?? ''),
         ),
       ],
@@ -68,8 +73,9 @@ final class DocumentResolver extends ResolverBase {
   }
 
   /**
-   * Query.documents: access level rules are expressed as query conditions
-   * so totals and pages are correct.
+   * Query.documents with access rules applied as query conditions.
+   *
+   * Expressing the rules in SQL keeps totals and pagination correct.
    */
   private function documents($source, array $args, ResolveContext $context): array {
     $filter = $args['filter'] ?? [];

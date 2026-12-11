@@ -38,7 +38,17 @@ class OnboardingValidator {
         break;
 
       case 2:
-        $this->required($data, ['email', 'phone', 'addressLine1', 'city', 'state', 'postalCode', 'country', 'emergencyContactName', 'emergencyContactPhone'], $e);
+        $this->required($data, [
+          'email',
+          'phone',
+          'addressLine1',
+          'city',
+          'state',
+          'postalCode',
+          'country',
+          'emergencyContactName',
+          'emergencyContactPhone',
+        ], $e);
         if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
           $e['email'] = 'Enter a valid email address.';
         }

@@ -35,11 +35,6 @@
             "symfony/runtime": true
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "Drupal\\Tests\\hrflow\\": "web/modules/custom/hrflow/tests/src/"
-        }
-    },
     "extra": {
         "drupal-scaffold": {
             "locations": {
@@ -47,12 +42,29 @@
             }
         },
         "installer-paths": {
-            "web/core": ["type:drupal-core"],
-            "web/libraries/{$name}": ["type:drupal-library"],
-            "web/modules/contrib/{$name}": ["type:drupal-module"],
-            "web/profiles/contrib/{$name}": ["type:drupal-profile"],
-            "web/themes/contrib/{$name}": ["type:drupal-theme"],
-            "drush/Commands/contrib/{$name}": ["type:drupal-drush"]
+            "web/core": [
+                "type:drupal-core"
+            ],
+            "web/libraries/{$name}": [
+                "type:drupal-library"
+            ],
+            "web/modules/contrib/{$name}": [
+                "type:drupal-module"
+            ],
+            "web/profiles/contrib/{$name}": [
+                "type:drupal-profile"
+            ],
+            "web/themes/contrib/{$name}": [
+                "type:drupal-theme"
+            ],
+            "drush/Commands/contrib/{$name}": [
+                "type:drupal-drush"
+            ]
         }
+    },
+    "scripts": {
+        "phpcs": "phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit -c phpunit.xml.dist"
     }
 }
