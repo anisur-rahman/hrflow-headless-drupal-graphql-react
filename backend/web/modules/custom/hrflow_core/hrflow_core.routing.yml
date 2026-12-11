@@ -1,0 +1,10 @@
+hrflow_core.health:
+  path: '/api/health'
+  defaults:
+    _controller: '\Drupal\hrflow_core\Controller\HealthController::check'
+  methods: [GET]
+  requirements:
+    # Load balancer health checks are anonymous; the response contains no data.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

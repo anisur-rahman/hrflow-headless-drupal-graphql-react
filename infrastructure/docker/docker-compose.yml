@@ -1,0 +1,41 @@
+# Production-like local stack (container image + MariaDB + Redis).
+# For day-to-day development use DDEV instead (see docs/INSTALLATION.md).
+#   docker compose -f infrastructure/docker/docker-compose.yml up --build
+services:
+  drupal:
+    build:
+      context: ../../backend
+      dockerfile: ../infrastructure/docker/drupal/Dockerfile
+      additional_contexts:
+        config: ./drupal
+    ports:
+      - "${HRFLOW_HTTP_PORT:-8088}:8080"
+    environment:
+      HRFLOW_ENV: staging
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PASSWORD: ${COMPOSE_DB_PASSWORD:-local-only-password}
+      DRUPAL_HASH_SALT: ${COMPOSE_HASH_SALT:-local-only-hash-salt-change-me}
+      DRUPAL_TRUSTED_HOSTS: '^localhost$,^127\.0\.0\.1$'
+      REDIS_HOST: redis
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: drupal
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD: ${COMPOSE_DB_PASSWORD:-local-only-password}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+    volumes:
+      - db:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+volumes:
+  db:

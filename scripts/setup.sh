@@ -20,6 +20,10 @@ cd backend
 ddev start
 ddev composer install --no-interaction
 
+# Read-only settings.php stops the installer from appending credentials or a
+# hash salt to the versioned file (they come from settings.ddev.php).
+chmod 444 web/sites/default/settings.php
+
 if [ "${1:-}" = "--reinstall" ] || ! ddev drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   ddev drush site:install minimal --site-name="HRFlow" --account-name=admin \
     --account-pass="$HRFLOW_ADMIN_PASSWORD" -y
@@ -35,7 +39,7 @@ cat <<MSG
 
 HRFlow is ready.
   Backend:  https://hrflow-headless.ddev.site  (admin / see .env)
-  Frontend: cd frontend && npm run dev  ->  http://localhost:5173
+  Frontend: cd frontend && npm run dev  ->  http://localhost:5174
   Demo users (password HRFLOW_DEMO_PASSWORD in .env):
     employee.demo manager.demo hr.demo recruiter.demo hradmin.demo sysadmin.demo auditor.demo
 MSG
