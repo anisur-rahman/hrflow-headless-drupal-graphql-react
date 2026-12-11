@@ -17,7 +17,7 @@ Last verified: December 2026 on macOS (Apple Silicon), DDEV 1.25, Drupal 11.5.0,
 | Seeder idempotency (run twice) | ✅ no duplicates |
 | Production Docker image (build + compose install + health check) | ✅ |
 | `terraform validate`, Trivy filesystem/config scan | ✅ |
-| GitHub Actions CI (frontend, backend, security, image, E2E in DDEV) | ✅ all jobs green on `main` |
+| GitHub Actions CI (frontend, backend, security, image, E2E in DDEV) | ✅ all jobs green on `main` (required checks for pull requests) |
 | AWS deployment | ⏸️ Not deployed (Terraform and workflows are ready; deploying requires an AWS account and explicit approval) |
 
 ## Phases
