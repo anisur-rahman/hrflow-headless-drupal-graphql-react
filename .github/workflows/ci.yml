@@ -22,7 +22,7 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -146,7 +146,7 @@ jobs:
           ddev drush site:install minimal --site-name=HRFlow --account-name=admin --account-pass="$HRFLOW_ADMIN_PASSWORD" -y
           ddev drush pm:install hrflow_demo hrflow_admin -y
           ddev drush hrflow:seed --password="$HRFLOW_DEMO_PASSWORD"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
