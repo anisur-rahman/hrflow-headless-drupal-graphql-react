@@ -81,7 +81,7 @@ jobs:
       - name: PHP built-in server for functional tests
         run: |
           mkdir -p web/sites/simpletest
-          php -S 127.0.0.1:8888 -t web web/.ht.router.php > /tmp/php-server.log 2>&1 &
+          cd web && php -S 127.0.0.1:8888 .ht.router.php > /tmp/php-server.log 2>&1 &
       - name: PHPUnit (unit, kernel, functional)
         run: vendor/bin/phpunit -c phpunit.xml.dist
 

@@ -12,19 +12,22 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts --no-autoloader --ignore-platform-reqs
 COPY . .
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-reqs \
- && rm -rf web/sites/default/files
+ && rm -rf web/sites/default/files \
+ # Test code and fixtures are not needed at runtime.
+ && find web/core vendor -type d \( -name tests -o -name Tests \) -prune -exec rm -rf {} +
 
 FROM php:${PHP_VERSION}-apache-bookworm AS runtime
 
 # PHP extensions required by Drupal (+ redis for ElastiCache).
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip-dev libicu-dev \
     libpng16-16 libjpeg62-turbo libfreetype6 libzip4 libicu72 default-mysql-client \
  && docker-php-ext-configure gd --with-freetype --with-jpeg \
  && docker-php-ext-install -j"$(nproc)" gd opcache pdo_mysql zip intl \
  && pecl install redis \
  && docker-php-ext-enable redis \
- && apt-get purge -y --auto-remove libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip-dev libicu-dev \
+ && apt-get purge -y --auto-remove libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip-dev libicu-dev linux-libc-dev \
  && rm -rf /var/lib/apt/lists/* /tmp/pear
 
 COPY --from=config php.ini /usr/local/etc/php/conf.d/zz-hrflow.ini
