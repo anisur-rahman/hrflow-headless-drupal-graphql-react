@@ -1,0 +1,7 @@
+name: 'HRFlow Demo Data'
+type: module
+description: 'Repeatable synthetic demo data (drush hrflow:seed). Never use real PII.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_security:hrflow_security
