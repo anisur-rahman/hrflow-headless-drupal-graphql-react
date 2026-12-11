@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Theme hook for the HRFlow admin dashboard.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function hrflow_admin_theme(): array {
+  return [
+    'hrflow_admin_dashboard' => [
+      'variables' => [
+        'cards' => [],
+        'links' => [],
+        'activity' => [],
+        'departments' => [],
+        'app_url' => '',
+      ],
+    ],
+  ];
+}

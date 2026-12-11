@@ -1,0 +1,9 @@
+name: 'HRFlow Admin Experience'
+type: module
+description: 'Gin admin theme, Admin Toolbar and an HRFlow overview dashboard in the Drupal admin.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - admin_toolbar:admin_toolbar_tools
+  - gin_toolbar:gin_toolbar
+  - hrflow_reporting:hrflow_reporting

@@ -2,6 +2,15 @@
 
 For HR administrators and system administrators.
 
+## Two admin areas
+
+| Area | URL | Use it for |
+| --- | --- | --- |
+| HRFlow app → **Administration** | http://localhost:5174/settings | Day-to-day: users & roles, leave/benefit settings, holidays, audit log |
+| Drupal admin (Gin theme + Admin Toolbar) | https://hrflow-headless.ddev.site/user/login → `/admin/hrflow` | Platform: HRFlow overview dashboard, people, permissions, modules, logs, status report |
+
+Signing in to the Drupal site sends administrators to the HRFlow dashboard and everyone else to the React app.
+
 ## Users and roles
 
 **Administration → Users & roles**: search accounts and assign HRFlow roles (Employee, Manager, HR Specialist, Recruiter, HR Administrator, System Administrator, Auditor). You cannot remove your own administrator role. Role definitions and permissions are listed in [SECURITY.md](SECURITY.md).

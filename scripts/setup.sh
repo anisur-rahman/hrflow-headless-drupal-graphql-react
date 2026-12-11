@@ -27,7 +27,7 @@ chmod 444 web/sites/default/settings.php
 if [ "${1:-}" = "--reinstall" ] || ! ddev drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   ddev drush site:install minimal --site-name="HRFlow" --account-name=admin \
     --account-pass="$HRFLOW_ADMIN_PASSWORD" -y
-  ddev drush pm:install hrflow_demo admin_toolbar -y
+  ddev drush pm:install hrflow_demo hrflow_admin dblog -y
 fi
 ddev drush hrflow:seed --password="$HRFLOW_DEMO_PASSWORD"
 ddev drush cache:rebuild

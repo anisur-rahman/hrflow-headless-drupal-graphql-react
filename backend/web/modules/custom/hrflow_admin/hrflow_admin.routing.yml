@@ -1,0 +1,7 @@
+hrflow_admin.dashboard:
+  path: '/admin/hrflow'
+  defaults:
+    _controller: '\Drupal\hrflow_admin\Controller\DashboardController::build'
+    _title: 'HRFlow dashboard'
+  requirements:
+    _permission: 'administer hrflow+view audit log'

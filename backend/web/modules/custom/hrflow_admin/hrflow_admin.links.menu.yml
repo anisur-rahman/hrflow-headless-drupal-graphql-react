@@ -1,0 +1,6 @@
+hrflow_admin.dashboard:
+  title: 'HRFlow'
+  description: 'HRFlow overview: workforce numbers, approvals and audit activity.'
+  route_name: hrflow_admin.dashboard
+  parent: system.admin
+  weight: -20

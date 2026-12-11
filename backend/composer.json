@@ -15,6 +15,7 @@
         "drupal/admin_toolbar": "^3.5",
         "drupal/core-composer-scaffold": "^11",
         "drupal/core-recommended": "^11",
+        "drupal/gin": "^5.0",
         "drush/drush": "^13",
         "webonyx/graphql-php": "^15"
     },

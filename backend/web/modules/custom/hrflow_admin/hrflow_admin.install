@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Admin Experience.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_admin_install(): void {
+  // Claro (core) as the public theme for the login page, Gin for the admin.
+  \Drupal::service('theme_installer')->install(['claro', 'gin']);
+  $config = \Drupal::configFactory();
+  $config->getEditable('system.theme')
+    ->set('default', 'claro')
+    ->set('admin', 'gin')
+    ->save();
+  $config->getEditable('gin.settings')
+    ->set('preset_accent_color', 'dark')
+    ->set('enable_darkmode', 'auto')
+    ->set('classic_toolbar', 'horizontal')
+    ->save();
+}

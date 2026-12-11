@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * HRFlow admin dashboard.
+ */
+#}
+<div class="hrflow-dashboard">
+  <p class="hrflow-dashboard__intro">
+    {{ 'Drupal stores HRFlow data and enforces its rules. Day-to-day HR work happens in the React app.'|t }}
+    {% if app_url %}<a class="button button--primary button--small" href="{{ app_url }}/dashboard">{{ 'Open HRFlow app'|t }}</a>{% endif %}
+  </p>
+
+  <section class="hrflow-dashboard__cards" aria-label="{{ 'Key figures'|t }}">
+    {% for card in cards %}
+      <div class="hrflow-card">
+        <div class="hrflow-card__label">{{ card.label }}</div>
+        <div class="hrflow-card__value">{{ card.value }}</div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <div class="hrflow-dashboard__grid">
+    <section class="hrflow-panel">
+      <h2 class="hrflow-panel__title">{{ 'Headcount by department'|t }}</h2>
+      <ul class="hrflow-bars">
+        {% for row in departments %}
+          <li class="hrflow-bars__row">
+            <span class="hrflow-bars__label">{{ row.label }}</span>
+            <span class="hrflow-bars__track"><span class="hrflow-bars__fill" style="width: {{ row.percent }}%"></span></span>
+            <span class="hrflow-bars__value">{{ row.value }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="hrflow-panel">
+      <h2 class="hrflow-panel__title">{{ 'Quick links'|t }}</h2>
+      <ul class="hrflow-links">
+        {% for link in links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a><span>{{ link.description }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="hrflow-panel">
+    <h2 class="hrflow-panel__title">{{ 'Recent audit activity'|t }}</h2>
+    <table class="hrflow-table">
+      <thead><tr><th>{{ 'When'|t }}</th><th>{{ 'Who'|t }}</th><th>{{ 'Action'|t }}</th><th>{{ 'Details'|t }}</th></tr></thead>
+      <tbody>
+        {% for row in activity %}
+          <tr><td>{{ row.when }}</td><td>{{ row.actor }}</td><td><code>{{ row.action }}</code></td><td>{{ row.message }}</td></tr>
+        {% else %}
+          <tr><td colspan="4">{{ 'No activity yet.'|t }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>

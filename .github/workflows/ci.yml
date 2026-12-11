@@ -144,7 +144,7 @@ jobs:
           ddev composer install --no-interaction
           chmod 444 web/sites/default/settings.php
           ddev drush site:install minimal --site-name=HRFlow --account-name=admin --account-pass="$HRFLOW_ADMIN_PASSWORD" -y
-          ddev drush pm:install hrflow_demo -y
+          ddev drush pm:install hrflow_demo hrflow_admin -y
           ddev drush hrflow:seed --password="$HRFLOW_DEMO_PASSWORD"
       - uses: actions/setup-node@v4
         with:

@@ -1,0 +1,21 @@
+.hrflow-dashboard { --hr-navy: #0f1f3d; --hr-border: var(--gin-border-color, #dfe3ea); --hr-bg: var(--gin-bg-layer, #fff); --hr-muted: var(--gin-color-text-light, #5b6473); display: grid; gap: 1.5rem; }
+.hrflow-dashboard__intro { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 0; color: var(--hr-muted); }
+.hrflow-dashboard__cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.hrflow-card, .hrflow-panel { background: var(--hr-bg); border: 1px solid var(--hr-border); border-radius: 12px; padding: 1.25rem; }
+.hrflow-card__label { color: var(--hr-muted); font-size: 0.875rem; }
+.hrflow-card__value { font-size: 2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.hrflow-dashboard__grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+@media (max-width: 900px) { .hrflow-dashboard__grid { grid-template-columns: 1fr; } }
+.hrflow-panel__title { margin: 0 0 1rem; font-size: 1.125rem; }
+.hrflow-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.hrflow-bars__row { display: grid; grid-template-columns: 11rem 1fr 3rem; gap: 0.75rem; align-items: center; }
+.hrflow-bars__label { font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrflow-bars__track { background: var(--gin-bg-item-hover, #eef1f6); border-radius: 999px; height: 0.6rem; overflow: hidden; }
+.hrflow-bars__fill { display: block; height: 100%; background: var(--gin-color-primary, var(--hr-navy)); border-radius: 999px; }
+.hrflow-bars__value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.hrflow-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.hrflow-links li { display: grid; }
+.hrflow-links a { font-weight: 600; }
+.hrflow-links span { color: var(--hr-muted); font-size: 0.875rem; }
+.hrflow-table { width: 100%; border-collapse: collapse; }
+.hrflow-table th, .hrflow-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--hr-border); font-size: 0.9rem; vertical-align: top; }

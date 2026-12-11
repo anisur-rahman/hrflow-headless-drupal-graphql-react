@@ -94,7 +94,7 @@ Open **http://localhost:5174** and sign in with a demo account. `setup.sh` write
 | `sysadmin.demo` | System Administrator | Users, roles and settings |
 | `auditor.demo` | Auditor | Read-only reports, approvals and audit log |
 
-Drupal admin UI: https://hrflow-headless.ddev.site/admin (user `admin`, password `HRFLOW_ADMIN_PASSWORD`). Full guide: [Installation](docs/INSTALLATION.md).
+Drupal admin: https://hrflow-headless.ddev.site/user/login (user `admin`, password `HRFLOW_ADMIN_PASSWORD`). It uses the Gin admin theme with Admin Toolbar and opens on an HRFlow overview dashboard (`/admin/hrflow`). Full guide: [Installation](docs/INSTALLATION.md).
 
 ## Testing
 
@@ -122,7 +122,7 @@ backend/                 Drupal 11 project (Composer, DDEV)
   web/modules/custom/    hrflow_core, hrflow_employee, hrflow_approval, hrflow_leave,
                          hrflow_recruitment, hrflow_onboarding, hrflow_benefits,
                          hrflow_document, hrflow_reporting, hrflow_graphql,
-                         hrflow_security, hrflow_demo
+                         hrflow_security, hrflow_admin, hrflow_demo
 frontend/                React 19 + TypeScript (Vite)
   src/features/          one folder per HR module
   src/graphql/           fragments, queries, mutations, generated types
@@ -142,6 +142,7 @@ scripts/                 setup.sh, api-smoke.sh
 | ![Employees](docs/screenshots/employees.png) | ![Recruitment pipeline](docs/screenshots/recruitment-pipeline.png) |
 | ![Onboarding wizard](docs/screenshots/onboarding-wizard.png) | ![Reports](docs/screenshots/reports.png) |
 | ![Leave calendar](docs/screenshots/leave-calendar.png) | ![Dark mode](docs/screenshots/dashboard-dark.png) |
+| ![Drupal admin dashboard (Gin)](docs/screenshots/drupal-admin-dashboard.png) | ![Approvals](docs/screenshots/approvals.png) |
 
 ## Documentation
 

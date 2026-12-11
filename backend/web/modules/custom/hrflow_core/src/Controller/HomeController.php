@@ -26,7 +26,9 @@ final class HomeController extends ControllerBase {
       return $this->redirect('user.login');
     }
     if ($account->hasPermission('access administration pages')) {
-      return $this->redirect('system.admin');
+      return $this->moduleHandler()->moduleExists('hrflow_admin')
+        ? $this->redirect('hrflow_admin.dashboard')
+        : $this->redirect('system.admin');
     }
     $frontend = getenv('HRFLOW_FRONTEND_ORIGIN') ?: '/';
     $response = new TrustedRedirectResponse(rtrim($frontend, '/') . '/dashboard');

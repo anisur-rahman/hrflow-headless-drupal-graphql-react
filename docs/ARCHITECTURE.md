@@ -77,6 +77,7 @@ sequenceDiagram
 | `hrflow_reporting` | SQL aggregate reports scoped to visible employees |
 | `hrflow_graphql` | SDL schema, server, resolvers, batching, controller |
 | `hrflow_security` | Roles/permissions config, security headers subscriber |
+| `hrflow_admin` | Gin admin theme, Admin Toolbar Tools, HRFlow overview dashboard at `/admin/hrflow` |
 | `hrflow_demo` | Idempotent synthetic data seeder (`drush hrflow:seed`) |
 
 Dependency direction: `core ← employee ← approval ← leave/recruitment/onboarding`, everything ← `graphql` ← `security` ← `demo`. Domain modules never depend on the API layer.
