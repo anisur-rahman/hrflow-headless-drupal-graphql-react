@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Security.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_security_install(): void {
+  // Drupal serves only the API and admin UI; route the front page smartly.
+  \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/hrflow-home')->save();
+}

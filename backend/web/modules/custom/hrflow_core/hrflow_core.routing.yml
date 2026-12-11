@@ -8,3 +8,12 @@ hrflow_core.health:
     _access: 'TRUE'
   options:
     no_cache: TRUE
+hrflow_core.home:
+  path: '/hrflow-home'
+  defaults:
+    _controller: '\Drupal\hrflow_core\Controller\HomeController::home'
+  requirements:
+    # Front page redirector; it decides the destination per user.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
