@@ -1,0 +1,3 @@
+manage benefits:
+  title: 'Manage benefit plans and all enrollments'
+  restrict access: true

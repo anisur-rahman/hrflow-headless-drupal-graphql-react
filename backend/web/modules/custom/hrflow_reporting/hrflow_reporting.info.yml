@@ -1,0 +1,10 @@
+name: 'HRFlow Reporting'
+type: module
+description: 'Workforce analytics and dashboard statistics.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_leave:hrflow_leave
+  - hrflow_recruitment:hrflow_recruitment
+  - hrflow_onboarding:hrflow_onboarding
+  - hrflow_benefits:hrflow_benefits

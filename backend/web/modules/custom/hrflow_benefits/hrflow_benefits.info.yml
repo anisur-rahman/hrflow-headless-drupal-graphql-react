@@ -1,0 +1,7 @@
+name: 'HRFlow Benefits'
+type: module
+description: 'Benefit plans, eligibility rules, enrollment windows and enrollments with dependents.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_employee:hrflow_employee

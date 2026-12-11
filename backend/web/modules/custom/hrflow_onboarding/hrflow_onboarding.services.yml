@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+  Drupal\hrflow_onboarding\OnboardingValidator: ~
+  Drupal\hrflow_onboarding\OnboardingService: ~
+  hrflow_onboarding.service: '@Drupal\hrflow_onboarding\OnboardingService'
+  Drupal\hrflow_onboarding\EventSubscriber\OnboardingApprovalSubscriber:
+    tags:
+      - { name: event_subscriber }

@@ -1,0 +1,30 @@
+hrflow_document.upload:
+  path: '/api/files'
+  defaults:
+    _controller: '\Drupal\hrflow_document\Controller\FileController::upload'
+  methods: [POST]
+  requirements:
+    _permission: 'upload files'
+    _csrf_request_header_token: 'TRUE'
+  options:
+    no_cache: TRUE
+hrflow_document.file_download:
+  path: '/api/files/{fid}/download'
+  defaults:
+    _controller: '\Drupal\hrflow_document\Controller\FileController::downloadFile'
+  methods: [GET]
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    fid: \d+
+  options:
+    no_cache: TRUE
+hrflow_document.document_download:
+  path: '/api/documents/{id}/download'
+  defaults:
+    _controller: '\Drupal\hrflow_document\Controller\FileController::downloadDocument'
+  methods: [GET]
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    id: \d+
+  options:
+    no_cache: TRUE

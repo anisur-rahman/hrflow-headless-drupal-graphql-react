@@ -1,0 +1,4 @@
+view reports:
+  title: 'View organization-wide workforce reports'
+view team reports:
+  title: 'View workforce reports for own reporting line'

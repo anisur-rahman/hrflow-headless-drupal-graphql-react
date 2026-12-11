@@ -1,0 +1,7 @@
+name: 'HRFlow Recruitment'
+type: module
+description: 'Job postings, candidate applications, interview scheduling and hiring approvals.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_approval:hrflow_approval

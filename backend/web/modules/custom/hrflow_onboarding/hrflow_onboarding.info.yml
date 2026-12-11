@@ -1,0 +1,9 @@
+name: 'HRFlow Onboarding'
+type: module
+description: 'Ten step onboarding wizard with drafts, validation, uploads and two level approval.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_approval:hrflow_approval
+  - hrflow_document:hrflow_document
+  - hrflow_benefits:hrflow_benefits

@@ -1,0 +1,7 @@
+name: 'HRFlow Documents'
+type: module
+description: 'HR policies and employee documents with private storage, versioning and secure downloads.'
+core_version_requirement: ^11
+package: HRFlow
+dependencies:
+  - hrflow_employee:hrflow_employee

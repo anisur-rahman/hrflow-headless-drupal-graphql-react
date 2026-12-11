@@ -1,0 +1,7 @@
+services:
+  _defaults:
+    autowire: true
+  Drupal\hrflow_document\DocumentService: ~
+  hrflow_document.service: '@Drupal\hrflow_document\DocumentService'
+  Drupal\hrflow_document\FileUploadService: ~
+  hrflow_document.upload: '@Drupal\hrflow_document\FileUploadService'

@@ -1,0 +1,5 @@
+manage documents:
+  title: 'Manage all HR documents'
+  restrict access: true
+upload files:
+  title: 'Upload files to HRFlow'
