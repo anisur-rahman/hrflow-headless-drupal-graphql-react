@@ -16,7 +16,7 @@
         "drupal/core-composer-scaffold": "^11",
         "drupal/core-recommended": "^11",
         "drupal/gin": "^5.0",
-        "drush/drush": "^13",
+        "drush/drush": "^15",
         "webonyx/graphql-php": "^15"
     },
     "require-dev": {
